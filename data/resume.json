@@ -151,10 +151,10 @@
       "org": "",
       "role": "Team Captain (2025 and 2026)",
       "dates": "2025–26",
-      "result": "20th of 50 in division (2025). 2026 season in progress.",
+      "result": "20th of 50 in division (2025). 2026 Bangalore Regional: 8th after qualification, which made us a Squad Captain; quarterfinalists; one of three Tech Titans Award nominees.",
       "bullets": [
         "Designed the robot's full autonomous mode (ESP32, infrared sensors, PID control), using sensors to self-correct its path.",
-        "2026: leading 10 students (Grades 7 and 9). Regionals in November 2026, nationals in December 2026."
+        "2026: captained Team Error 404, 10 students, at the Bangalore Regional (20 November 2026)."
       ],
       "evidence": [
         {
@@ -168,7 +168,7 @@
         "subtitle": "",
         "role": "Team Captain (2025, 2026)",
         "bullets": [
-          "Placed 20th of 50 in division (2025). Designed the autonomous mode: ESP32, infrared sensors, PID control."
+          "Designed the autonomous mode (ESP32, PID). 20th of 50 (2025); ranked 8th, quarterfinalist (2026)."
         ]
       },
       "technical": "nrl-robot"
@@ -943,7 +943,7 @@
         ],
         [
           "2026 season",
-          "Leading 10 students (Grades 7 and 9). Regionals in November 2026, nationals in December 2026."
+          "Captained Team Error 404 (10 students) at the Bangalore Regional on 20 November 2026."
         ]
       ],
       "decisions": [
@@ -955,9 +955,9 @@
       "changes": [],
       "myRole": [
         "As Team Captain, designed the robot's full autonomous mode (ESP32, infrared sensors, PID control).",
-        "2026: leading a team of 10 students."
+        "2026: captained Team Error 404, a team of 10 students."
       ],
-      "result": "20th of 50 in division (2025). 2026 results to come.",
+      "result": "20th of 50 in division (2025). 2026 Bangalore Regional: 8th after qualification, which made us a Squad Captain; quarterfinalists; one of three Tech Titans Award nominees.",
       "evidence": [
         {
           "label": "2025 participation certificate",

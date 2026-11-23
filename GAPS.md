@@ -33,12 +33,17 @@
 8. BLADE: is quantized TFLite done? Any real result numbers for the lab-to-field comparison?
 These stay out; the site ships without them.
 
+## NRL 2026 (done)
+- Results from Daksh's team repo (doggylover314/Error404-NRL-2026, docs/STATUS.md and engineering log 20 Nov):
+  Bangalore Regional 20 Nov 2026, Team Error 404: ranked 8th after qualification (Squad Captain), lost the
+  quarterfinal by 5 points, one of three Tech Titans nominees; no Nationals place. Site, technical page and PDF
+  updated. The losing margin and "no Nationals" are left off the site.
+- Grade levels dropped from the 2026 team line: the repo lists Grades 7, 8, 9 and 12, the old site said "Grades 7 and 9".
+
 ## Later updates
 Before each update: regenerate the PDF (`npm run resume:pdf`) and confirm it is still one page.
 - IRIS 2026: if BLADE is selected for the National Fair, add "Selected for IRIS National Fair 2026" to the BLADE
   card, the Technical Projects page and the PDF. If not, mention nothing.
-- NRL 2026: regionals November 20, nationals early December. Add a placement only if it's a real result (rank or
-  award). Otherwise keep "2026 season in progress" until the season ends, then remove that line.
 - Sports Day (Nov 2026): after it happens, change "Now organizing Sports Day (800 attendees, November 2026)" to past tense.
 - AS Maths retake result (Jan 2027): replace the B and remove the retake note.
 - SAT November result: remove "Next sitting"; update the superscore only if a section improves.
