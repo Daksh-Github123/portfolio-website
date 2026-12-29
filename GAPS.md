@@ -52,5 +52,5 @@ These stay out; the site ships without them.
 ## Later updates
 Before each update: regenerate the PDF (`npm run resume:pdf`) and confirm it is still one page.
 - AS Maths retake result (Jan 2027): replace the B and remove the retake note.
-- Roboprenr ROS 2 course: the site still says "completing November 2026"; update the website and PDF lines once Daksh confirms.
+- Roboprenr ROS 2 course: left off the site and PDF, per Daksh. Add it only if Daksh asks.
 - Write the six full project pages, then set `projectPagesLive` to `true`.
