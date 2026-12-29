@@ -12,7 +12,11 @@ are generated from it, so they can't disagree.
 
 ```
 data/resume.json          Single source of truth for every fact on the site and in the PDF
-scripts/build.mjs         Renders public/index.html and public/resume/index.html
+scripts/build.mjs         Renders the home, portfolio, project, technical and resume pages
+scripts/blueprint.mjs     Pieces of the blueprint look: photo prints, taped notes, pen lines, robot cut-out
+scripts/photos.py         Crops photos, strips their metadata, saves WebP files and cuts out The Orca
+scripts/copy-fonts.mjs    Copies the web fonts from node_modules into public/fonts
+data/orca-trace.json      Hand-traced outline of The Orca, used for the cut-out and its line drawing
 scripts/resume-pdf.mjs    Renders /resume to public/Daksh_Singh_Resume.pdf (headless Chromium)
 scripts/redact_certs.py   Renders certificate PDFs to WebP with signatures / ID codes blurred
 public/                   Everything Vercel serves (and nothing else)
@@ -28,6 +32,19 @@ npm run resume:pdf      # rebuilds the site AND regenerates the PDF
 
 Commit everything in `public/` (including the PDF). Vercel serves `public/` as-is; there is no
 build step at deploy time, so the PDF can never fail at request time.
+
+## Photos
+
+Originals stay out of this repo. Put them in any folder outside it, named by the letters listed in
+`scripts/photos.py`, and run `python -I scripts/photos.py <that folder>`. Files are saved in full colour;
+the blue tint is added in `public/css/styles.css`. Labels, dates and descriptions are under `photos` in
+`data/resume.json`. Check every photo for faces, names and screens before adding it.
+
+## Project pages
+
+The `portfolio` list in `data/resume.json` sets the order and text of the Portfolio page. Set
+`projectPagesLive` at the top of `scripts/build.mjs` to `false` to link it to Technical Projects instead of
+the six project pages; the build then removes those pages.
 
 ## Deploying safely
 

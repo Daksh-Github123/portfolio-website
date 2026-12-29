@@ -1,10 +1,9 @@
 # Photos
 
-Drop team/bot/event photos here (JPG or PNG).
+Don't put photos in this folder: the repo is public, and originals can carry faces, names or location data.
+Keep originals in Drive and export web copies with `scripts/photos.py` (see "Photos" in the README).
 
-Useful ones to include:
-- MATE ROV team + bots (Leviathan Mark 1/2, The Orca)
-- Project Vita medical camps
-- Any competition/award-ceremony photos
-
-Keep each image under ~2 MB (resize large phone photos) so the site loads fast.
+Still useful to have:
+- BLADE (the finished device) and Zephyrus
+- Leviathan Mark 1
+- Club showcase, and the physical Sharkpedo award

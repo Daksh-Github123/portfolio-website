@@ -8,6 +8,15 @@
 - After each promotion: load `/`, `/technical/`, `/resume/`, `/Daksh_Singh_Resume.pdf` on the production URL and
   confirm the new content is served (no stale cache).
 
+## Blueprint redesign (on the preview branch, waiting for Daksh's approval)
+- New look on every page except the resume page and PDF, plus a Portfolio page and six project pages.
+- Facts updated: SAT 1580 superscore, Sports Day in the past tense, Leviathan Mark 1 lead-screw clamp and
+  Mark 2 servo-driven claw, "Last updated" date.
+- Links added: The Orcas website, and public code for The Orca, Huayra and Zephyrus.
+- The six project pages are short "in progress" pages. `projectPagesLive` in `scripts/build.mjs` decides whether
+  the Portfolio page links to them (true) or straight to Technical Projects (false).
+- No underwater clip: none of the available clips was clean enough, so the page uses photos only.
+
 ## Review round 4: done (promoted)
 - Technical Skills line (PDF only, after Honors & Awards), per Daksh:
   `Python, OpenCV, Raspberry Pi, ESP32, Pixhawk/ArduSub, Onshape, PCB design, 3D printing` (one line).
@@ -25,9 +34,9 @@
 ## Waiting on Daksh
 1. MIT Engineers Without Borders: exact certificate wording. Left out until then.
 2. Further Mathematics: add only if he confirms he's registered as a private candidate.
-3. Photos: The Orca, Leviathan Mk 1/2, BLADE, club showcase, physical Sharkpedo award + certificate.
+3. Photos: BLADE, Zephyrus, Leviathan Mark 1, club showcase, physical Sharkpedo award + certificate.
 4. The Orca: propulsion chain (tether? ESCs?) to restore specific diagram labels.
-5. Leviathans: Arduino UNO R3 (left out), what changed Mk 1 → Mk 2, what broke.
+5. Leviathans: Arduino UNO R3 (left out), what else changed Mk 1 → Mk 2 besides the claw, what broke.
 6. Voting machine: microcontrollers, RFID voter identification, vote storage/tally, double-vote prevention, display.
 7. P.A.C.E.: stack, features, dates.
 8. BLADE: is quantized TFLite done? Any real result numbers for the lab-to-field comparison?
@@ -42,9 +51,6 @@ These stay out; the site ships without them.
 
 ## Later updates
 Before each update: regenerate the PDF (`npm run resume:pdf`) and confirm it is still one page.
-- IRIS 2026: if BLADE is selected for the National Fair, add "Selected for IRIS National Fair 2026" to the BLADE
-  card, the Technical Projects page and the PDF. If not, mention nothing.
-- Sports Day (Nov 2026): after it happens, change "Now organizing Sports Day (800 attendees, November 2026)" to past tense.
 - AS Maths retake result (Jan 2027): replace the B and remove the retake note.
-- SAT November result: remove "Next sitting"; update the superscore only if a section improves.
-- Roboprenr ROS 2 completion (Nov 2026): update the website and PDF lines.
+- Roboprenr ROS 2 course: the site still says "completing November 2026"; update the website and PDF lines once Daksh confirms.
+- Replace the six "in progress" project pages with full ones.

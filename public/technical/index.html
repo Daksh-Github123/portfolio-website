@@ -1,19 +1,22 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="blueprint">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Technical Projects | Daksh Singh</title>
   <meta name="description" content="Engineering case studies: how each system works, the design decisions, what broke and what changed.">
   <meta name="robots" content="noindex">
-  <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}</script>
+  <meta name="theme-color" content="#0a12f0">
+  <script>document.documentElement.classList.add('js');try{if(localStorage.getItem('sheet')==='paper'){document.documentElement.dataset.theme='paper';document.querySelector('meta[name=theme-color]').content='#ffffff';}}catch(e){}</script>
+  <link rel="preload" href="/fonts/archivo-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/styles.css">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚙️</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%230a12f0' d='M0 0h32v32H0z'/%3E%3Cpath fill='none' stroke='%23fff' stroke-width='3' d='M10 7v18h5a8 9 0 0 0 0-18z'/%3E%3Cpath stroke='%23fff' stroke-opacity='.5' d='M0 16h32M16 0v32'/%3E%3C/svg%3E">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
+
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><clipPath id="curl-1" clipPathUnits="objectBoundingBox"><path d="M.012 .022C.3 .004 .68 .03 .99 .004C.978 .3 1 .66 .978 .986C.7 .968 .32 1 .008 .978C.022 .66 -.004 .34 .012 .022Z"/></clipPath><clipPath id="curl-2" clipPathUnits="objectBoundingBox"><path d="M.004 .01C.32 .032 .72 .006 .982 .026C1 .34 .972 .7 .994 .98C.66 1 .34 .966 .02 .994C.002 .7 .024 .3 .004 .01Z"/></clipPath><clipPath id="curl-3" clipPathUnits="objectBoundingBox"><path d="M.02 .004C.36 .024 .66 .002 .996 .018C.98 .34 .992 .68 .984 .996C.68 .972 .3 .99 .004 .972C.016 .66 .008 .32 .02 .004Z"/></clipPath></defs></svg>
 
 <nav class="nav" aria-label="Main">
   <div class="nav-inner">
@@ -21,13 +24,14 @@
     <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">Menu</button>
     <div class="nav-links" id="navLinks">
       <a href="/#projects">Projects</a>
+      <a href="/portfolio/">Portfolio</a>
       <a href="/technical/" class="active" aria-current="page">Technical Projects</a>
       <a href="/#leadership">Leadership</a>
       <a href="/#academics">Academics</a>
       <a href="/#honors">Honors</a>
     </div>
     <div class="nav-actions">
-      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode">Dark</button>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to the white paper version">Paper</button>
       <a class="btn btn-primary btn-sm" href="/Daksh_Singh_Resume.pdf" download>Resume<span class="hide-sm"> (PDF)</span></a>
     </div>
   </div>
@@ -35,7 +39,7 @@
 
 <main id="main" class="wrap tp-page">
   <header class="tp-intro">
-    <h1>Technical Projects</h1>
+    <h1 class="page-title">Technical Projects</h1>
     <p>How each system works, the design decisions behind it, what broke and what we changed, and exactly what I did.</p>
   </header>
 
@@ -52,12 +56,13 @@
     <div class="tp-content">
       <section class="tp" id="the-orca" aria-labelledby="the-orca-h">
         <header class="tp-head">
-          
-          <p class="tp-meta">2026 · The Orcas</p>
           <h2 id="the-orca-h">The Orca</h2>
+
+          <p class="tp-meta">2026 · The Orcas</p>
           <p class="role">CTO &amp; Arm Design Lead</p>
           <p class="tp-summary">Our 2026 underwater ROV, built in about two months for ~$600, against rival budgets of $15,000–20,000.</p>
-        </header>
+        </header><figure class="print tp-photo"><button class="print-photo" type="button" aria-pressed="false" style="--clip:url(#curl-1);--ar:960/640"><img src="/assets/photos/orca-pool.webp" srcset="/assets/photos/orca-pool-s.webp 640w, /assets/photos/orca-pool.webp 960w" sizes="(min-width: 1100px) 860px, 94vw" width="960" height="640" alt="The Orca underwater in a pool, tilted above its own shadow, with its round clear electronics capsule facing the camera." loading="lazy" decoding="async"><svg class="print-edge" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><path d="M.012 .022C.3 .004 .68 .03 .99 .004C.978 .3 1 .66 .978 .986C.7 .968 .32 1 .008 .978C.022 .66 -.004 .34 .012 .022Z"/></svg><span class="visually-hidden">Show in full colour</span></button><figcaption>The Orca<span>May 2026</span></figcaption></figure>
+        <div class="calm">
         <div class="tp-block">
           <h3>At a glance</h3>
           <table class="spec-table"><tbody><tr><th scope="row">Flight controller</th><td>Pixhawk 2.4.8</td></tr><tr><th scope="row">Firmware</th><td>ArduSub (Sub V4.5.7)</td></tr><tr><th scope="row">Configured in</th><td>Mission Planner 1.3.83</td></tr><tr><th scope="row">Frame configuration</th><td>Vectored 6-DOF (FRAME_CONFIG = 2)</td></tr><tr><th scope="row">Propulsion</th><td>6 thrusters</td></tr><tr><th scope="row">Manipulator</th><td>Single-motor gripper</td></tr><tr><th scope="row">Profiling float</th><td>ESP32 · ESP-NOW · syringe buoyancy engine</td></tr><tr><th scope="row">Build time / cost</th><td>~2 months · ~$600</td></tr></tbody></table>
@@ -89,7 +94,7 @@
           </svg>
         </figure>
         <div class="tp-block">
-          <h3>How it works</h3><h4>Mechanical</h4><p>The manipulator is a single-motor gripper. Its gripping surface is a kitchen sponge combined with M-seal epoxy putty, and we replaced the putty after every run.</p><h4>Electronics and control</h4><p>A Pixhawk 2.4.8 flight controller runs ArduSub (Sub V4.5.7), configured in Mission Planner 1.3.83 for the vectored 6-DOF frame (FRAME_CONFIG = 2) and its six thrusters. We flashed the Pixhawk using Mission Planner's Force Bootloader option.</p><h4>Profiling float</h4><p>A NEMO-style vertical profiling float changes depth with a syringe-based buoyancy engine, with a DC-thruster version as the backup. It runs on an ESP32 and communicates over ESP-NOW.</p>
+          <h3>How it works</h3><div class="with-photo"><div><h4>Mechanical</h4><p>The manipulator is a single-motor gripper. Its gripping surface is a kitchen sponge combined with M-seal epoxy putty, and we replaced the putty after every run.</p></div><figure class="print "><button class="print-photo" type="button" aria-pressed="false" style="--clip:url(#curl-3);--ar:1220/750"><img src="/assets/photos/orca-bench.webp" srcset="/assets/photos/orca-bench-s.webp 640w, /assets/photos/orca-bench.webp 1220w" sizes="(min-width: 700px) 300px, 86vw" width="1220" height="750" alt="The Orca on a workbench, seen from the front: two black side plates joined by threaded rods, a clear round capsule in the middle and a thruster on each side." loading="lazy" decoding="async"><svg class="print-edge" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><path d="M.02 .004C.36 .024 .66 .002 .996 .018C.98 .34 .992 .68 .984 .996C.68 .972 .3 .99 .004 .972C.016 .66 .008 .32 .02 .004Z"/></svg><span class="visually-hidden">Show in full colour</span></button><figcaption>The Orca<span>May 2026</span></figcaption></figure></div><h4>Electronics and control</h4><p>A Pixhawk 2.4.8 flight controller runs ArduSub (Sub V4.5.7), configured in Mission Planner 1.3.83 for the vectored 6-DOF frame (FRAME_CONFIG = 2) and its six thrusters. We flashed the Pixhawk using Mission Planner's Force Bootloader option.</p><div class="with-photo"><div><h4>Profiling float</h4><p>A NEMO-style vertical profiling float changes depth with a syringe-based buoyancy engine, with a DC-thruster version as the backup. It runs on an ESP32 and communicates over ESP-NOW.</p></div><figure class="print "><button class="print-photo" type="button" aria-pressed="false" style="--clip:url(#curl-3);--ar:620/930"><img src="/assets/photos/profiling-float.webp" srcset="/assets/photos/profiling-float-s.webp 360w, /assets/photos/profiling-float.webp 620w" sizes="(min-width: 700px) 300px, 86vw" width="620" height="930" alt="An orange tube-shaped float upright underwater, with a small propeller on each side." loading="lazy" decoding="async"><svg class="print-edge" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><path d="M.02 .004C.36 .024 .66 .002 .996 .018C.98 .34 .992 .68 .984 .996C.68 .972 .3 .99 .004 .972C.016 .66 .008 .32 .02 .004Z"/></svg><span class="visually-hidden">Show in full colour</span></button><figcaption>Profiling float, DC-thruster backup<span>May 2026</span></figcaption></figure></div>
         </div>
         <div class="tp-block">
           <h3>Design decisions</h3>
@@ -104,51 +109,55 @@
           <ul class="bullets"><li>As Arm Design Lead, designed and built The Orca's single-motor gripper.</li></ul>
         </div>
         <p class="tp-result"><strong>Result:</strong> India national champions with a national-record 280/375 points; Sharkpedo Legacy Award at the 2026 World Championship.</p>
-        <div class="evidence"><a class="chip" href="https://www.linkedin.com/company/the-orcas/" target="_blank" rel="noopener">Team page <span aria-hidden="true">↗</span></a><a class="chip chip-cert" href="/assets/certificates/2026-mate-rov-worlds-participation.webp" target="_blank" rel="noopener"><span class="visually-hidden">Certificate: </span>2026 World Championship participation certificate</a></div>
+        <div class="evidence"><a class="chip" href="https://theorcas.vercel.app/#about" target="_blank" rel="noopener">The Orcas website<svg class="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 3.5H3.5v9h9V10M9 3h4v4M13 3L7.5 8.5"/></svg></a><a class="chip" href="https://www.linkedin.com/company/the-orcas/" target="_blank" rel="noopener">Team page (LinkedIn)<svg class="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 3.5H3.5v9h9V10M9 3h4v4M13 3L7.5 8.5"/></svg></a><a class="chip" href="/assets/certificates/2026-mate-rov-worlds-participation.webp" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 2h5l3 3v9H4zM9 2v3h3M6 8.5h4M6 11h4"/></svg><span class="visually-hidden">Certificate: </span>2026 World Championship participation certificate</a><a class="chip" href="https://github.com/BMWareSPEEDY/MATEROV_26_codes" target="_blank" rel="noopener">The Orca code (GitHub)<svg class="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 3.5H3.5v9h9V10M9 3h4v4M13 3L7.5 8.5"/></svg></a></div>
+        </div>
       </section>
       <section class="tp" id="leviathans" aria-labelledby="leviathans-h">
         <header class="tp-head">
-          
-          <p class="tp-meta">2025 · Bangalore Bullsharks</p>
           <h2 id="leviathans-h">Leviathan Mark 1 &amp; Mark 2</h2>
+
+          <p class="tp-meta">2025 · Bangalore Bullsharks</p>
           <p class="role">Software Lead</p>
           <p class="tp-summary">Our first two ROVs. Mark 1 competed at India nationals and Mark 2 at the World Championship in Alpena, Michigan.</p>
-        </header>
+        </header><figure class="print tp-photo"><button class="print-photo" type="button" aria-pressed="false" style="--clip:url(#curl-1);--ar:1440/900"><img src="/assets/photos/leviathan-mark-2-underwater.webp" srcset="/assets/photos/leviathan-mark-2-underwater-s.webp 720w, /assets/photos/leviathan-mark-2-underwater.webp 1440w" sizes="(min-width: 1100px) 860px, 94vw" width="1440" height="900" alt="Leviathan Mark 2 underwater in a tiled pool: a box-shaped frame of white PVC pipe with a white claw at one corner." loading="lazy" decoding="async"><svg class="print-edge" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><path d="M.012 .022C.3 .004 .68 .03 .99 .004C.978 .3 1 .66 .978 .986C.7 .968 .32 1 .008 .978C.022 .66 -.004 .34 .012 .022Z"/></svg><span class="visually-hidden">Show in full colour</span></button><figcaption>Leviathan Mark 2<span>June 2025</span></figcaption></figure>
+        <div class="calm">
         <div class="tp-block">
           <h3>At a glance</h3>
-          <table class="spec-table"><tbody><tr><th scope="row">Builds</th><td>Mark 1 (India nationals) · Mark 2 (World Championship)</td></tr><tr><th scope="row">Frame</th><td>Largely PVC pipe</td></tr><tr><th scope="row">Cost</th><td>Under $2,000 for both</td></tr><tr><th scope="row">Manipulator</th><td>Single-moving-jaw clamp, motor-driven lead screw</td></tr><tr><th scope="row">Control</th><td>ESP32 control box</td></tr></tbody></table>
+          <table class="spec-table"><tbody><tr><th scope="row">Builds</th><td>Mark 1 (India nationals) · Mark 2 (World Championship)</td></tr><tr><th scope="row">Frame</th><td>Largely PVC pipe</td></tr><tr><th scope="row">Cost</th><td>Under $2,000 for both</td></tr><tr><th scope="row">Manipulator</th><td>Mark 1: single-moving-jaw clamp, motor-driven lead screw · Mark 2: servo-driven claw</td></tr><tr><th scope="row">Control</th><td>ESP32 control box</td></tr></tbody></table>
         </div>
         <figure class="diagram">
-          <figcaption>Leviathan: clamp</figcaption>
+          <figcaption>Leviathan Mark 1: clamp</figcaption>
           <svg class="dg dg-h" viewBox="0 0 683 60" width="683" style="max-width:100%;height:auto" role="img" aria-labelledby="leviathans-0-h-t leviathans-0-h-d">
-            <title id="leviathans-0-h-t">Leviathan: clamp</title>
+            <title id="leviathans-0-h-t">Leviathan Mark 1: clamp</title>
             <desc id="leviathans-0-h-d">Block diagram: ESP32 control box → Motor → Lead screw → Moving jaw [fixed jaw opposite].</desc>
             <defs><marker id="leviathans-0-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-head" d="M0 0L10 5L0 10z"/></marker></defs><rect class="dg-box" x="4" y="11" width="158" height="38" rx="7"/><text class="dg-label" x="83" y="34.5" text-anchor="middle">ESP32 control box</text><line class="dg-edge" x1="164" y1="30" x2="215" y2="30" marker-end="url(#leviathans-0-h)"/><rect class="dg-box" x="218" y="11" width="96" height="38" rx="7"/><text class="dg-label" x="266" y="34.5" text-anchor="middle">Motor</text><line class="dg-edge" x1="316" y1="30" x2="367" y2="30" marker-end="url(#leviathans-0-h)"/><rect class="dg-box" x="370" y="11" width="104" height="38" rx="7"/><text class="dg-label" x="422" y="34.5" text-anchor="middle">Lead screw</text><line class="dg-edge" x1="476" y1="30" x2="527" y2="30" marker-end="url(#leviathans-0-h)"/><rect class="dg-box" x="530" y="4" width="149" height="52" rx="7"/><text class="dg-label" x="604.5" y="25" text-anchor="middle">Moving jaw</text><text class="dg-sub" x="604.5" y="42" text-anchor="middle">fixed jaw opposite</text>
           </svg>
           <svg class="dg dg-v" viewBox="0 0 166 276" width="166" style="max-width:100%;height:auto" role="img" aria-labelledby="leviathans-0-v-t leviathans-0-v-d">
-            <title id="leviathans-0-v-t">Leviathan: clamp</title>
+            <title id="leviathans-0-v-t">Leviathan Mark 1: clamp</title>
             <desc id="leviathans-0-v-d">Block diagram: ESP32 control box → Motor → Lead screw → Moving jaw [fixed jaw opposite].</desc>
             <defs><marker id="leviathans-0-v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-head" d="M0 0L10 5L0 10z"/></marker></defs><rect class="dg-box" x="4" y="4" width="158" height="38" rx="7"/><text class="dg-label" x="83" y="27.5" text-anchor="middle">ESP32 control box</text><line class="dg-edge" x1="83" y1="44" x2="83" y2="73" marker-end="url(#leviathans-0-v)"/><rect class="dg-box" x="35" y="76" width="96" height="38" rx="7"/><text class="dg-label" x="83" y="99.5" text-anchor="middle">Motor</text><line class="dg-edge" x1="83" y1="116" x2="83" y2="145" marker-end="url(#leviathans-0-v)"/><rect class="dg-box" x="31" y="148" width="104" height="38" rx="7"/><text class="dg-label" x="83" y="171.5" text-anchor="middle">Lead screw</text><line class="dg-edge" x1="83" y1="188" x2="83" y2="217" marker-end="url(#leviathans-0-v)"/><rect class="dg-box" x="8.5" y="220" width="149" height="52" rx="7"/><text class="dg-label" x="83" y="241" text-anchor="middle">Moving jaw</text><text class="dg-sub" x="83" y="258" text-anchor="middle">fixed jaw opposite</text>
           </svg>
         </figure>
         <div class="tp-block">
-          <h3>How it works</h3><h4>Mechanical</h4><p>Both ROVs were built largely from PVC pipe, for under $2,000 combined. Clamp: a motor turns a lead screw that moves one jaw to open and close it, while the other jaw stays fixed.</p>
+          <h3>How it works</h3><div class="with-photo"><div><h4>Mechanical</h4><p>Both ROVs were built largely from PVC pipe, for under $2,000 combined. Mark 1 clamp: a motor turns a lead screw that moves one jaw to open and close it, while the other jaw stays fixed. Mark 2 replaced it with a white claw driven by a servo.</p></div><figure class="print "><button class="print-photo" type="button" aria-pressed="false" style="--clip:url(#curl-3);--ar:860/820"><img src="/assets/photos/leviathan-mark-2-claw.webp" srcset="/assets/photos/leviathan-mark-2-claw-s.webp 480w, /assets/photos/leviathan-mark-2-claw.webp 860w" sizes="(min-width: 700px) 300px, 86vw" width="860" height="820" alt="Close-up of Leviathan Mark 2's white claw, with two curved jaws and pieces of black foam as padding." loading="lazy" decoding="async"><svg class="print-edge" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><path d="M.02 .004C.36 .024 .66 .002 .996 .018C.98 .34 .992 .68 .984 .996C.68 .972 .3 .99 .004 .972C.016 .66 .008 .32 .02 .004Z"/></svg><span class="visually-hidden">Show in full colour</span></button><figcaption>Leviathan Mark 2, claw<span>June 2025</span></figcaption></figure></div>
         </div>
         <div class="tp-block">
           <h3>My role</h3>
           <ul class="bullets"><li>As Software Lead, owned the code that kept the robot stable in the water.</li><li>One of two main contributors to the 2025 Technical Documentation Paper.</li></ul>
         </div>
         <p class="tp-result"><strong>Result:</strong> India national champions; first Indian team in the Ranger class at the World Championship; US Navy Challenge Coin.</p>
-        <div class="evidence"><a class="chip" href="https://www.linkedin.com/company/the-orcas/" target="_blank" rel="noopener">Team page <span aria-hidden="true">↗</span></a></div>
+        <div class="evidence"><a class="chip" href="https://theorcas.vercel.app/#about" target="_blank" rel="noopener">The Orcas website<svg class="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 3.5H3.5v9h9V10M9 3h4v4M13 3L7.5 8.5"/></svg></a><a class="chip" href="https://www.linkedin.com/company/the-orcas/" target="_blank" rel="noopener">Team page (LinkedIn)<svg class="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 3.5H3.5v9h9V10M9 3h4v4M13 3L7.5 8.5"/></svg></a></div>
+        </div>
       </section>
       <section class="tp" id="blade" aria-labelledby="blade-h">
         <header class="tp-head">
-          
-          <p class="tp-meta">2026 · Independent research project</p>
           <h2 id="blade-h">BLADE<span class="tp-subtitle">Botanical Leaf Analysis &amp; Disease Evaluator</span></h2>
+
+          <p class="tp-meta">2026 · Independent research project</p>
           <p class="role">Lead Engineer &amp; Co-researcher</p>
           <p class="tp-summary">A handheld, fully offline crop-disease scanner that classifies a leaf photo, or answers &quot;uncertain&quot; instead of guessing.</p>
         </header>
+        <div class="calm">
         <div class="tp-block">
           <h3>At a glance</h3>
           <table class="spec-table"><tbody><tr><th scope="row">Computer</th><td>Raspberry Pi 4B</td></tr><tr><th scope="row">Camera</th><td>5 MP OV5647</td></tr><tr><th scope="row">Interface</th><td>Touchscreen GUI</td></tr><tr><th scope="row">Power</th><td>Battery</td></tr><tr><th scope="row">Enclosure</th><td>Custom 3D-printed</td></tr><tr><th scope="row">Connectivity</th><td>Fully offline</td></tr><tr><th scope="row">Model</th><td>MobileNetV2, pretrained on PlantVillage</td></tr><tr><th scope="row">Classes</th><td>38 (26 diseases, 12 healthy) · 14 crops</td></tr><tr><th scope="row">Inference</th><td>5-view test-time augmentation</td></tr><tr><th scope="row">Logging</th><td>Every scan to a spreadsheet</td></tr></tbody></table>
@@ -182,19 +191,21 @@
           <ul class="bullets"><li>Rebuilt the device: camera swap and a reworked internal layout.</li><li>Audited the software, added Git version control, instrumented per-stage timing and optimized speed.</li><li>Redesigned the study as a controlled experiment.</li></ul>
         </div>
         <p class="tp-result"><strong>Result:</strong> Paper under review.</p>
-        
+
+        </div>
       </section>
       <section class="tp" id="wro-car" aria-labelledby="wro-car-h">
         <header class="tp-head">
-          
-          <p class="tp-meta">2024, 2025 · Team Yo_Zephyrus (2024) · Team Huayra (2025)</p>
           <h2 id="wro-car-h">WRO Future Engineers self-driving car</h2>
+
+          <p class="tp-meta">2024, 2025 · Team Yo_Zephyrus (2024) · Team Huayra (2025)</p>
           <p class="role">Team Member (2024) · Team Lead (2025)</p>
-          
-        </header>
+
+        </header><figure class="print tp-photo"><button class="print-photo" type="button" aria-pressed="false" style="--clip:url(#curl-1);--ar:1320/660"><img src="/assets/photos/huayra-side.webp" srcset="/assets/photos/huayra-side-s.webp 640w, /assets/photos/huayra-side.webp 1320w" sizes="(min-width: 1100px) 860px, 94vw" width="1320" height="660" alt="Huayra from the side: a large rear wheel, a small front wheel, and the motor and wiring between them." loading="lazy" decoding="async"><svg class="print-edge" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><path d="M.012 .022C.3 .004 .68 .03 .99 .004C.978 .3 1 .66 .978 .986C.7 .968 .32 1 .008 .978C.022 .66 -.004 .34 .012 .022Z"/></svg><span class="visually-hidden">Show in full colour</span></button><figcaption>Huayra<span>September 2025</span></figcaption></figure>
+        <div class="calm">
         <div class="tp-task">
           <h3>The task</h3><p>The car must be fully autonomous: no remote control, and radios and Wi-Fi off during runs. It starts with a single button press.</p><p>The arena is a 3 × 3 m track with walls. <strong>Open Challenge:</strong> 3 laps with a randomized driving direction, starting position and inner-wall placement, without touching the walls.</p><p><strong>Obstacle Challenge:</strong> 3 laps around red and green pillars (pass red on the right, green on the left). The last pillar of lap 2 decides whether lap 3 continues or reverses direction. Then the car finds a magenta-marked parking lot and parallel parks. Moving a pillar costs points, and each run has a 3-minute limit.</p><p>Vehicle limits: 300 × 200 × 300 mm and 1.5 kg; four wheels, one driving axle and one steering actuator. Car-style steering is required; differential-drive steering is banned.</p>
-          <p class="tp-source">Source: <a href="https://delta.ut.ee/sites/default/files/2024-11/WRO-2024-Future-Engineers-Self-Driving-Cars-General-Rules.pdf" target="_blank" rel="noopener">WRO Future Engineers General Rules <span aria-hidden="true">↗</span></a></p>
+          <p class="tp-source">Source: <a href="https://delta.ut.ee/sites/default/files/2024-11/WRO-2024-Future-Engineers-Self-Driving-Cars-General-Rules.pdf" target="_blank" rel="noopener">WRO Future Engineers General Rules<svg class="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 3.5H3.5v9h9V10M9 3h4v4M13 3L7.5 8.5"/></svg></a></p>
         </div>
         <div class="tp-block">
           <h3>At a glance</h3>
@@ -214,7 +225,7 @@
           </svg>
         </figure>
         <div class="tp-block">
-          <h3>How it works</h3><h4>Vision</h4><p>Python with OpenCV colour detection finds the red and green pillars, using contour analysis and size-threshold filtering.</p><h4>Drivetrain</h4><p>Ackermann steering and a rear drive motor. 2024 used a store-bought Lego differential; in 2025 we built a custom differential from a disassembled RC truck and its single large motor.</p>
+          <h3>How it works</h3><h4>Vision</h4><p>Python with OpenCV colour detection finds the red and green pillars, using contour analysis and size-threshold filtering.</p><div class="with-photo"><div><h4>Drivetrain</h4><p>Ackermann steering and a rear drive motor. 2024 used a store-bought Lego differential; in 2025 we built a custom differential from a disassembled RC truck and its single large motor.</p></div><figure class="print "><button class="print-photo" type="button" aria-pressed="false" style="--clip:url(#curl-3);--ar:1070/520"><img src="/assets/photos/huayra-differential.webp" srcset="/assets/photos/huayra-differential-s.webp 640w, /assets/photos/huayra-differential.webp 1070w" sizes="(min-width: 700px) 300px, 86vw" width="1070" height="520" alt="The differential for Huayra: a ring gear and housing between two black drive shafts, with a small bevel gear beside it." loading="lazy" decoding="async"><svg class="print-edge" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><path d="M.02 .004C.36 .024 .66 .002 .996 .018C.98 .34 .992 .68 .984 .996C.68 .972 .3 .99 .004 .972C.016 .66 .008 .32 .02 .004Z"/></svg><span class="visually-hidden">Show in full colour</span></button><figcaption>Huayra, differential<span>July 2025</span></figcaption></figure></div>
         </div>
         <div class="tp-block">
           <h3>Design decisions</h3>
@@ -229,16 +240,18 @@
           <ul class="bullets"><li>2024 (team member): mostly physical work, including soldering and testing.</li><li>2025 (team lead): led the 3-person team through the custom-differential rebuild.</li><li>Did most of the design and strategy for the 2025 car.</li></ul>
         </div>
         <p class="tp-result"><strong>Result:</strong> 19th of 40+ at the 2025 nationals.</p>
-        <div class="evidence"><a class="chip chip-cert" href="/assets/certificates/2025-wro-future-engineers.webp" target="_blank" rel="noopener"><span class="visually-hidden">Certificate: </span>2025 nationals certificate</a></div>
+        <div class="evidence"><a class="chip" href="/assets/certificates/2025-wro-future-engineers.webp" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 2h5l3 3v9H4zM9 2v3h3M6 8.5h4M6 11h4"/></svg><span class="visually-hidden">Certificate: </span>2025 nationals certificate</a><a class="chip" href="https://github.com/aashrithchittamuru/WRO2025_Huayra" target="_blank" rel="noopener">Huayra code (GitHub)<svg class="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 3.5H3.5v9h9V10M9 3h4v4M13 3L7.5 8.5"/></svg></a><a class="chip" href="https://github.com/Daksh-Github123/WRO2024-YO_Zephyrus" target="_blank" rel="noopener">Zephyrus code (GitHub)<svg class="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 3.5H3.5v9h9V10M9 3h4v4M13 3L7.5 8.5"/></svg></a></div>
+        </div>
       </section>
       <section class="tp" id="nrl-robot" aria-labelledby="nrl-robot-h">
         <header class="tp-head">
-          
-          <p class="tp-meta">2025, 2026 · National Robotics League</p>
           <h2 id="nrl-robot-h">National Robotics League robot</h2>
+
+          <p class="tp-meta">2025, 2026 · National Robotics League</p>
           <p class="role">Team Captain</p>
           <p class="tp-summary">The 2025 robot was RC-driven with a gripper and a servo arm, plus an autonomous challenge mode that I designed.</p>
         </header>
+        <div class="calm">
         <div class="tp-block">
           <h3>At a glance</h3>
           <table class="spec-table"><tbody><tr><th scope="row">Controller</th><td>ESP32</td></tr><tr><th scope="row">Sensors</th><td>Infrared</td></tr><tr><th scope="row">Control</th><td>PID</td></tr><tr><th scope="row">Modes</th><td>RC driving (gripper, servo arm) · autonomous</td></tr></tbody></table>
@@ -268,16 +281,18 @@
           <ul class="bullets"><li>As Team Captain, designed the robot's full autonomous mode (ESP32, infrared sensors, PID control).</li><li>2026: captained Team Error 404, a team of 10 students.</li></ul>
         </div>
         <p class="tp-result"><strong>Result:</strong> 20th of 50 in division (2025). 2026 Bangalore Regional: 8th after qualification, which made us a Squad Captain; quarterfinalists; one of three Tech Titans Award nominees.</p>
-        <div class="evidence"><a class="chip chip-cert" href="/assets/certificates/2025-nrl-participation.webp" target="_blank" rel="noopener"><span class="visually-hidden">Certificate: </span>2025 participation certificate</a></div>
+        <div class="evidence"><a class="chip" href="/assets/certificates/2025-nrl-participation.webp" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 2h5l3 3v9H4zM9 2v3h3M6 8.5h4M6 11h4"/></svg><span class="visually-hidden">Certificate: </span>2025 participation certificate</a></div>
+        </div>
       </section>
       <section class="tp" id="voting-machine" aria-labelledby="voting-machine-h">
         <header class="tp-head">
-          
-          <p class="tp-meta">2025–26 · Tech for Change Robotics Club</p>
           <h2 id="voting-machine-h">Electronic voting machine</h2>
+
+          <p class="tp-meta">2025–26 · Tech for Change Robotics Club</p>
           <p class="role">Builder</p>
           <p class="tp-summary">An RFID-based voting machine built on a dual-microcontroller setup. It will run the 2027 student council elections; it hasn't been used in an election yet.</p>
-        </header>
+        </header><figure class="print tp-photo"><button class="print-photo" type="button" aria-pressed="false" style="--clip:url(#curl-1);--ar:900/704"><img src="/assets/photos/voting-machine-panel.webp" srcset="/assets/photos/voting-machine-panel-s.webp 480w, /assets/photos/voting-machine-panel.webp 900w" sizes="(min-width: 1100px) 860px, 94vw" width="900" height="704" alt="The back of the voting machine's button panel during wiring, with ten blue push buttons in two columns and loose jumper wires." loading="lazy" decoding="async"><svg class="print-edge" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><path d="M.012 .022C.3 .004 .68 .03 .99 .004C.978 .3 1 .66 .978 .986C.7 .968 .32 1 .008 .978C.022 .66 -.004 .34 .012 .022Z"/></svg><span class="visually-hidden">Show in full colour</span></button><figcaption>Voting machine, during wiring<span>February 2026</span></figcaption></figure>
+        <div class="calm">
         <div class="tp-block">
           <h3>At a glance</h3>
           <table class="spec-table"><tbody><tr><th scope="row">Voter input</th><td>RFID-based</td></tr><tr><th scope="row">Architecture</th><td>Dual microcontroller</td></tr><tr><th scope="row">Status</th><td>Will run the 2027 student council elections</td></tr></tbody></table>
@@ -285,26 +300,26 @@
         <div class="tp-block">
           <h3>How it works</h3><h4>The hard part</h4><p>The hard part wasn't the electronics. It was getting the two processors to agree reliably on a shared state, such as the vote counts.</p>
         </div>
-        
-        
+
+        </div>
       </section>
       <section class="tp" id="pace" aria-labelledby="pace-h">
         <header class="tp-head">
-          <p class="tp-label">Software project</p>
-          
           <h2 id="pace-h">P.A.C.E.<span class="tp-subtitle">Practice And Correct Everyday</span></h2>
-          
+          <p class="tp-label">Software project</p>
+
           <p class="tp-summary">A web app I built as an SAT practice question bank, with a web interface for practising questions and correcting mistakes daily.</p>
         </header>
+        <div class="calm">
         <div class="tp-block">
           <h3>How it works</h3><h4>How it was built</h4><p>Built with AI-assisted development (Claude Code). I designed the features and workflow and tested it on my own SAT prep.</p><h4>Availability</h4><p>Not publicly available.</p>
         </div>
-        
-        
+
+        </div>
       </section>
       <section class="tp" id="small-builds" aria-labelledby="small-builds-h">
         <header class="tp-head"><h2 id="small-builds-h">Smaller builds</h2></header>
-        <div class="small-builds">
+        <div class="small-builds calm">
           <div class="small-build"><h3>IoT station</h3><p>ESP32-WROOM-32E streaming DHT11 temperature and humidity readings to Arduino Cloud; an RFID tag triggers an OLED display.</p></div>
           <div class="small-build"><h3>&quot;Kind words&quot; message box</h3><p>An LCD message box I built as a Mother's Day gift.</p></div>
           <div class="small-build"><h3>Early electronics builds</h3><p>Two line-follower robots, a remote-control car with no microcontroller, a stopwatch, a thermometer and a light-up spin toy.</p></div>
@@ -319,11 +334,13 @@
     <div class="footer-links">
       <a href="mailto:mailtodakshsingh@gmail.com">mailtodakshsingh@gmail.com</a>
       <a href="https://www.linkedin.com/in/daksh-singh-innovator/" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://www.linkedin.com/company/the-orcas/" target="_blank" rel="noopener">The Orcas (team page)</a>
+      <a href="https://theorcas.vercel.app/#about" target="_blank" rel="noopener">The Orcas (website)</a>
+      <a href="https://www.linkedin.com/company/the-orcas/" target="_blank" rel="noopener">The Orcas (LinkedIn team page)</a>
+      <a href="/portfolio/">Portfolio</a>
       <a href="/technical/">Technical Projects</a>
       <a href="/resume/">Resume (web version)</a>
     </div>
-    <p>Last updated: October 2026</p>
+    <p>Last updated: December 2026</p>
   </div>
 </footer>
 

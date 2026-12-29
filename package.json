@@ -8,6 +8,8 @@
     "fonts": "node scripts/copy-fonts.mjs"
   },
   "devDependencies": {
+    "@fontsource-variable/archivo": "^6.0.1",
+    "@fontsource/architects-daughter": "^6.0.0",
     "@fontsource/ibm-plex-mono": "^5.0.0",
     "@fontsource/ibm-plex-sans": "^5.0.0",
     "playwright-core": "^1.48.0"

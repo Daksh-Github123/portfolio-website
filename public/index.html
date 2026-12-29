@@ -1,19 +1,22 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="blueprint">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Daksh Singh | Mechanical Engineering Portfolio</title>
   <meta name="description" content="Mechanical engineering applicant, Class of 2027. Inventure Academy, Bengaluru.">
   <meta name="robots" content="noindex">
-  <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}</script>
+  <meta name="theme-color" content="#0a12f0">
+  <script>document.documentElement.classList.add('js');try{if(localStorage.getItem('sheet')==='paper'){document.documentElement.dataset.theme='paper';document.querySelector('meta[name=theme-color]').content='#ffffff';}}catch(e){}</script>
+  <link rel="preload" href="/fonts/archivo-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/styles.css">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚙️</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%230a12f0' d='M0 0h32v32H0z'/%3E%3Cpath fill='none' stroke='%23fff' stroke-width='3' d='M10 7v18h5a8 9 0 0 0 0-18z'/%3E%3Cpath stroke='%23fff' stroke-opacity='.5' d='M0 16h32M16 0v32'/%3E%3C/svg%3E">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
+
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><clipPath id="curl-1" clipPathUnits="objectBoundingBox"><path d="M.012 .022C.3 .004 .68 .03 .99 .004C.978 .3 1 .66 .978 .986C.7 .968 .32 1 .008 .978C.022 .66 -.004 .34 .012 .022Z"/></clipPath><clipPath id="curl-2" clipPathUnits="objectBoundingBox"><path d="M.004 .01C.32 .032 .72 .006 .982 .026C1 .34 .972 .7 .994 .98C.66 1 .34 .966 .02 .994C.002 .7 .024 .3 .004 .01Z"/></clipPath><clipPath id="curl-3" clipPathUnits="objectBoundingBox"><path d="M.02 .004C.36 .024 .66 .002 .996 .018C.98 .34 .992 .68 .984 .996C.68 .972 .3 .99 .004 .972C.016 .66 .008 .32 .02 .004Z"/></clipPath></defs></svg>
 
 <nav class="nav" aria-label="Main">
   <div class="nav-inner">
@@ -21,180 +24,227 @@
     <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">Menu</button>
     <div class="nav-links" id="navLinks">
       <a href="#projects">Projects</a>
+      <a href="/portfolio/">Portfolio</a>
       <a href="/technical/">Technical Projects</a>
       <a href="#leadership">Leadership</a>
       <a href="#academics">Academics</a>
       <a href="#honors">Honors</a>
     </div>
     <div class="nav-actions">
-      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode">Dark</button>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to the white paper version">Paper</button>
       <a class="btn btn-primary btn-sm" href="/Daksh_Singh_Resume.pdf" download>Resume<span class="hide-sm"> (PDF)</span></a>
     </div>
   </div>
 </nav>
 
 <header class="hero" id="top">
-  <div class="wrap">
-    <h1>Daksh Singh</h1>
-    <p class="identity">Mechanical engineering applicant, Class of 2027. Inventure Academy, Bengaluru.</p>
-    <p class="bio">I build robots that have to work in real conditions: underwater ROVs, a handheld crop-disease scanner, and self-driving cars. I want to study mechanical engineering, work in industry on robots that operate outside the lab, and later start a hardware company.</p>
-    <ul class="headline-facts">
-      <li><span class="fact-key">1 of ~120</span><span class="fact-text">Sharkpedo Legacy Award, MATE ROV World Championship 2026. The only team to receive it.</span></li>
-      <li><span class="fact-key">2025 &amp; 2026</span><span class="fact-text">India national champions, MATE ROV. National-record 280/375 in 2026.</span></li>
-      <li><span class="fact-key">First</span><span class="fact-text">Indian team to compete in the Ranger class at the MATE ROV World Championship (2025).</span></li>
-      <li><span class="fact-key">~$600</span><span class="fact-text">Build cost of The Orca, against rival budgets of $15,000–20,000.</span></li>
-    </ul>
-    <div class="hero-actions">
-      <a class="btn btn-primary" href="/Daksh_Singh_Resume.pdf" download>Download resume (PDF)</a>
-      <a class="btn btn-secondary" href="#projects">View projects</a>
+  <div class="stage">
+    <div class="stage-art">
+      <h1 class="name"><span class="name-a"><span>Daksh</span></span> <span class="name-b"><span>Singh</span></span></h1>
+      <figure class="cut">
+        <button class="cut-photo" type="button" aria-pressed="false" style="clip-path:polygon(0% 0%,78.95% 0.00%,78.95% 3.23%,77.19% 3.23%,77.19% 6.45%,77.19% 6.45%,77.19% 9.68%,75.44% 9.68%,75.44% 12.90%,75.44% 12.90%,75.44% 16.13%,73.68% 16.13%,73.68% 19.35%,73.68% 19.35%,73.68% 22.58%,71.93% 22.58%,71.93% 25.81%,71.93% 25.81%,71.93% 29.03%,70.18% 29.03%,70.18% 32.26%,70.18% 32.26%,70.18% 35.48%,68.42% 35.48%,68.42% 38.71%,68.42% 38.71%,68.42% 41.94%,66.67% 41.94%,66.67% 45.16%,66.67% 45.16%,66.67% 48.39%,64.91% 48.39%,64.91% 51.61%,64.91% 51.61%,64.91% 54.84%,63.16% 54.84%,63.16% 58.06%,63.16% 58.06%,63.16% 61.29%,61.40% 61.29%,61.40% 64.52%,61.40% 64.52%,61.40% 67.74%,59.65% 67.74%,59.65% 70.97%,59.65% 70.97%,59.65% 74.19%,57.89% 74.19%,57.89% 77.42%,57.89% 77.42%,57.89% 80.65%,56.14% 80.65%,56.14% 83.87%,56.14% 83.87%,56.14% 87.10%,54.39% 87.10%,54.39% 90.32%,54.39% 90.32%,54.39% 93.55%,52.63% 93.55%,52.63% 96.77%,52.63% 96.77%,52.63% 100.00%,0% 100%)"><img src="/assets/photos/orca-cutout.webp" srcset="/assets/photos/orca-cutout-s.webp 640w, /assets/photos/orca-cutout.webp 1140w" sizes="(min-width: 1100px) 720px, 94vw" width="1140" height="620" alt="The Orca seen from the front, cut out from its background: two black side plates joined by threaded rods, a clear round capsule in the middle and a thruster on each side." fetchpriority="high" decoding="async"><span class="visually-hidden">Show in full colour</span></button>
+        <svg class="cut-lines" viewBox="0 0 1140 620" aria-hidden="true" focusable="false">
+          <clipPath id="cut-rest"><path d="M900 0V20H880V40H880V60H860V80H860V100H840V120H840V140H820V160H820V180H800V200H800V220H780V240H780V260H760V280H760V300H740V320H740V340H720V360H720V380H700V400H700V420H680V440H680V460H660V480H660V500H640V520H640V540H620V560H620V580H600V600H600V620H1140V0Z"/></clipPath>
+          <path class="cut-red" d="M107 44L116 40L130 41L324 152L332 160L335 170L345 433L349 458L348 486L274 523L74 606L62 610L48 608L36 598L32 584L34 568L99 58Z" transform="translate(-7 5)"/>
+          <g class="cut-trace" clip-path="url(#cut-rest)"><path d="M18 186L26 182L94 179L94 318L18 316Z"/><path d="M129 220L229 234L229 318L129 318Z"/><path d="M11 317L228 320L228 365L14 361Z"/><path d="M107 44L116 40L130 41L324 152L332 160L335 170L345 433L349 458L348 486L274 523L74 606L62 610L48 608L36 598L32 584L34 568L99 58ZM219 132L268 156L274 164L277 180L271 196L223 178L216 165L214 150ZM148 225L216 242L224 250L228 268L228 458L222 464L128 492L118 485L112 468L120 388L134 253L140 230ZM269 253L312 262L318 270L327 416L324 430L316 435L270 448L264 442L262 428L264 263Z"/><path d="M946 18L956 11L966 14L971 28L985 168L1002 428L1015 568L1014 590L1006 604L994 602L978 594L929 558L849 518L824 468L817 428L822 198L828 158L844 130L929 38ZM896 112L899 136L894 158L865 179L860 164L860 148L868 132L888 116ZM838 248L850 242L872 234L869 338L869 428L836 422L830 416L828 388ZM894 225L932 207L940 210L945 228L954 348L961 458L956 476L950 481L898 453L890 443L888 408L890 248Z"/><path d="M985 161L1014 158L1084 157L1126 165L1122 314L994 314Z"/><path d="M930 213L946 228L952 314L930 314Z"/><path d="M901 310L954 312L958 358L944 359L906 354L901 348Z"/><path d="M994 312L1127 310L1128 358L1084 362L998 362Z"/><path d="M84 126L364 118"/><path d="M424 118L804 105L1003 99"/><path d="M184 196L414 201"/><path d="M492 197L649 194"/><path d="M810 187L904 188"/><path d="M324 450L454 449"/><path d="M679 444L834 442L874 442"/><path d="M299 464L464 463"/><path d="M664 459L854 456L944 458"/><path d="M244 482L499 479"/><path d="M644 476L884 475L984 474"/><path d="M174 508L284 508"/><path d="M380 508L510 508"/><path d="M634 504L924 502L984 500"/><path d="M74 548L264 547"/><path d="M314 547L744 543L1059 542"/><path d="M353 102L378 102L380 136L353 136Z"/><path d="M422 103L438 103L439 132L422 134Z"/><path d="M781 91L797 91L797 122L781 122Z"/><path d="M849 94L866 94L866 118L849 118Z"/><path d="M489 190L501 190L502 208L489 208Z"/><path d="M316 192L332 192L332 210L316 210Z"/><path d="M384 496L401 496L401 524L384 524Z"/><path d="M483 494L499 494L499 522L483 522Z"/><path d="M631 494L644 494L645 522L631 522Z"/><path d="M324 532L343 532L343 564L324 564Z"/><path d="M906 488L938 488L938 518L906 518Z"/><path d="M962 524L984 524L985 558L962 558Z"/><path d="M456 130L497 198L493 218L482 214L452 178Z"/><path d="M369 130L419 94L460 148L458 176L436 178L414 168Z"/><path d="M418 172L440 178L460 168L466 148L470 168L450 226L410 212Z"/><path d="M408 214L451 226L454 242L436 288L442 308L432 338L398 344L374 338L368 332L414 308L418 268L390 250Z"/><path d="M362 107a25 27 0 1 0 50 0a25 27 0 1 0 -50 0"/><path d="M334 293a40 39 0 1 0 80 0a40 39 0 1 0 -80 0"/><path d="M360 300a40 40 0 1 0 80 0a40 40 0 1 0 -80 0"/><path d="M647 176L734 176L740 184L737 212L648 213Z"/><path d="M680 214L720 214L722 260L720 292L692 292L690 260Z"/><path d="M740 188L756 172L766 208L744 226L728 224Z"/><path d="M816 90L856 110L812 170L786 170L766 150Z"/><path d="M766 142L784 166L810 168L814 158L812 210L766 210L758 168Z"/><path d="M767 208L810 210L810 222L820 224L824 268L794 268L772 278L764 230Z"/><path d="M811 84a28 28 0 1 0 56 0a28 28 0 1 0 -56 0"/><path d="M794 301a40 39 0 1 0 80 0a40 39 0 1 0 -80 0"/><path d="M756 308a44 47 0 1 0 88 0a44 47 0 1 0 -88 0"/><path d="M430 365a135 137 0 1 0 270 0a135 137 0 1 0 -270 0"/><path d="M508 488L632 488L632 524L509 527Z"/><path d="M250 540L374 477L390 478L396 492L390 504L302 562L274 584Z"/><path d="M243 562a29 28 0 1 0 58 0a29 28 0 1 0 -58 0"/><path d="M442 452L456 450L474 468L469 486L414 496L418 480Z"/></g>
+          <g class="cut-blocks"><rect x="840" y="60" width="20" height="20" opacity="0.95"/><rect x="860" y="60" width="20" height="20" opacity="0.55"/><rect x="820" y="60" width="20" height="20" opacity="0.4"/><rect x="840" y="80" width="20" height="20" opacity="0.95"/><rect x="860" y="80" width="20" height="20" opacity="0.55"/><rect x="880" y="80" width="20" height="20" opacity="0.22"/><rect x="820" y="100" width="20" height="20" opacity="0.95"/><rect x="840" y="100" width="20" height="20" opacity="0.55"/><rect x="800" y="100" width="20" height="20" opacity="0.4"/><rect x="820" y="120" width="20" height="20" opacity="0.95"/><rect x="840" y="120" width="20" height="20" opacity="0.55"/><rect x="860" y="120" width="20" height="20" opacity="0.22"/><rect x="800" y="140" width="20" height="20" opacity="0.95"/><rect x="820" y="140" width="20" height="20" opacity="0.55"/><rect x="780" y="140" width="20" height="20" opacity="0.4"/><rect x="800" y="160" width="20" height="20" opacity="0.95"/><rect x="820" y="160" width="20" height="20" opacity="0.55"/><rect x="840" y="160" width="20" height="20" opacity="0.22"/><rect x="780" y="180" width="20" height="20" opacity="0.95"/><rect x="800" y="180" width="20" height="20" opacity="0.55"/><rect x="760" y="180" width="20" height="20" opacity="0.4"/><rect x="780" y="200" width="20" height="20" opacity="0.95"/><rect x="800" y="200" width="20" height="20" opacity="0.55"/><rect x="820" y="200" width="20" height="20" opacity="0.22"/><rect x="760" y="220" width="20" height="20" opacity="0.95"/><rect x="780" y="220" width="20" height="20" opacity="0.55"/><rect x="740" y="220" width="20" height="20" opacity="0.4"/><rect x="760" y="240" width="20" height="20" opacity="0.95"/><rect x="780" y="240" width="20" height="20" opacity="0.55"/><rect x="800" y="240" width="20" height="20" opacity="0.22"/><rect x="680" y="380" width="20" height="20" opacity="0.95"/><rect x="700" y="380" width="20" height="20" opacity="0.55"/><rect x="660" y="380" width="20" height="20" opacity="0.4"/><rect x="680" y="400" width="20" height="20" opacity="0.95"/><rect x="700" y="400" width="20" height="20" opacity="0.55"/><rect x="720" y="400" width="20" height="20" opacity="0.22"/><rect x="660" y="420" width="20" height="20" opacity="0.95"/><rect x="680" y="420" width="20" height="20" opacity="0.55"/><rect x="640" y="420" width="20" height="20" opacity="0.4"/><rect x="660" y="440" width="20" height="20" opacity="0.95"/><rect x="680" y="440" width="20" height="20" opacity="0.55"/><rect x="700" y="440" width="20" height="20" opacity="0.22"/><rect x="640" y="460" width="20" height="20" opacity="0.95"/><rect x="660" y="460" width="20" height="20" opacity="0.55"/><rect x="620" y="460" width="20" height="20" opacity="0.4"/><rect x="640" y="480" width="20" height="20" opacity="0.95"/><rect x="660" y="480" width="20" height="20" opacity="0.55"/><rect x="680" y="480" width="20" height="20" opacity="0.22"/><rect x="620" y="500" width="20" height="20" opacity="0.95"/><rect x="640" y="500" width="20" height="20" opacity="0.55"/><rect x="600" y="500" width="20" height="20" opacity="0.4"/><rect x="620" y="520" width="20" height="20" opacity="0.95"/><rect x="640" y="520" width="20" height="20" opacity="0.55"/><rect x="660" y="520" width="20" height="20" opacity="0.22"/><rect x="600" y="540" width="20" height="20" opacity="0.95"/><rect x="620" y="540" width="20" height="20" opacity="0.55"/><rect x="580" y="540" width="20" height="20" opacity="0.4"/></g>
+        </svg>
+        <figcaption>The Orca<span>May 2026</span></figcaption>
+      </figure>
     </div>
+    <div class="intro">
+      <p class="identity">Mechanical engineering applicant, Class of 2027. Inventure Academy, Bengaluru.</p>
+      <p class="bio">I build robots that have to work in real conditions: underwater ROVs, a handheld crop-disease scanner, and self-driving cars. I want to study mechanical engineering, work in industry on robots that operate outside the lab, and later start a hardware company.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="/Daksh_Singh_Resume.pdf" download>Download resume (PDF)</a>
+        <a class="btn btn-secondary" href="#projects">View projects</a>
+      </div>
+      <svg class="pen pen-down only-small" viewBox="0 0 60 110" data-draw aria-hidden="true" focusable="false"><path pathLength="1" style="--i:0" d="M34 4C22 34 44 56 30 102"/><path pathLength="1" style="--i:1" d="M16 86L30 104L42 84"/></svg>
+    </div>
+    <div class="hero-prints">
+      <figure class="print hp-1"><button class="print-photo" type="button" aria-pressed="false" style="--clip:url(#curl-1);--ar:1440/900"><img src="/assets/photos/leviathan-mark-2-underwater.webp" srcset="/assets/photos/leviathan-mark-2-underwater-s.webp 720w, /assets/photos/leviathan-mark-2-underwater.webp 1440w" sizes="(min-width: 1100px) 310px, 92vw" width="1440" height="900" alt="Leviathan Mark 2 underwater in a tiled pool: a box-shaped frame of white PVC pipe with a white claw at one corner." loading="lazy" decoding="async"><svg class="print-edge" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><path d="M.012 .022C.3 .004 .68 .03 .99 .004C.978 .3 1 .66 .978 .986C.7 .968 .32 1 .008 .978C.022 .66 -.004 .34 .012 .022Z"/></svg><span class="visually-hidden">Show in full colour</span></button><figcaption>Leviathan Mark 2<span>June 2025</span></figcaption></figure>
+      <figure class="print hp-2"><button class="print-photo" type="button" aria-pressed="false" style="--clip:url(#curl-2);--ar:620/930"><img src="/assets/photos/profiling-float.webp" srcset="/assets/photos/profiling-float-s.webp 360w, /assets/photos/profiling-float.webp 620w" sizes="(min-width: 1100px) 170px, 44vw" width="620" height="930" alt="An orange tube-shaped float upright underwater, with a small propeller on each side." loading="lazy" decoding="async"><svg class="print-edge" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><path d="M.004 .01C.32 .032 .72 .006 .982 .026C1 .34 .972 .7 .994 .98C.66 1 .34 .966 .02 .994C.002 .7 .024 .3 .004 .01Z"/></svg><span class="visually-hidden">Show in full colour</span></button><figcaption>Profiling float, DC-thruster backup<span>May 2026</span></figcaption></figure>
+      <figure class="print hp-3"><button class="print-photo" type="button" aria-pressed="false" style="--clip:url(#curl-3);--ar:1240/830"><img src="/assets/photos/huayra-top.webp" srcset="/assets/photos/huayra-top-s.webp 640w, /assets/photos/huayra-top.webp 1240w" sizes="(min-width: 1100px) 270px, 50vw" width="1240" height="830" alt="Huayra, a self-driving car, seen from above: circuit boards and wiring between two large rear wheels and two small front wheels." loading="lazy" decoding="async"><svg class="print-edge" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><path d="M.02 .004C.36 .024 .66 .002 .996 .018C.98 .34 .992 .68 .984 .996C.68 .972 .3 .99 .004 .972C.016 .66 .008 .32 .02 .004Z"/></svg><span class="visually-hidden">Show in full colour</span></button><figcaption>Huayra<span>September 2025</span></figcaption></figure>
+    </div>
+    <svg class="pen hero-lines" viewBox="0 0 1240 830" data-draw aria-hidden="true" focusable="false"><path pathLength="1" style="--i:0" d="M857 135L919 146"/><path pathLength="1" style="--i:1" d="M172 332L258 296"/><path pathLength="1" style="--i:2" d="M962 300H1000"/><path pathLength="1" style="--i:3" d="M500 354a104 104 0 1 0 208 0a104 104 0 1 0 -208 0"/><path pathLength="1" style="--i:4" d="M604 226V268M604 440V482"/><path pathLength="1" style="--i:5" d="M889 504V650"/></svg>
   </div>
 </header>
 
 <main id="main" class="wrap">
+  <ul class="facts">
+    <li class="award"><span class="fact-key">1 of ~<span class="roll" data-roll="120">120</span></span> <span class="fact-text">Sharkpedo Legacy Award, MATE ROV World Championship 2026. The only team to receive it.</span></li>
+    <li class="note note-hand fact fact-1" style="--tilt:-2.2deg;--tape-x:42%"><span class="fact-key">2025 &amp; 2026</span> <span class="fact-text">India national champions, MATE ROV. National-record 280/375 in 2026.</span></li>
+    <li class="note note-hand fact fact-2" style="--tilt:1.4deg;--tape-x:60%"><span class="fact-key">First</span> <span class="fact-text">Indian team to compete in the Ranger class at the MATE ROV World Championship (2025).</span></li>
+    <li class="note note-hand fact fact-3" style="--tilt:-1deg;--tape-x:34%"><span class="fact-key">~$<span class="roll" data-roll="600">600</span></span> <span class="fact-text">Build cost of The Orca, against rival budgets of $15,000–20,000.</span></li>
+  </ul>
+<svg class="pen pen-down to-section" viewBox="0 0 60 110" data-draw aria-hidden="true" focusable="false"><path pathLength="1" style="--i:0" d="M34 4C22 34 44 56 30 102"/><path pathLength="1" style="--i:1" d="M16 86L30 104L42 84"/></svg>
 
   <section id="projects" class="section">
     <details class="collapsible" open>
-      <summary class="section-head"><h2>Projects</h2><span class="chevron" aria-hidden="true"></span></summary>
+      <summary class="section-head"><h2>Projects</h2><span class="fold"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 6l5 5l5-5"/></svg></span></summary>
       <div class="collapsible-body">
-      <div class="cards">
-        <article class="card card-flagship" id="mate-rov">
-          
-          <header class="card-head">
-            <h3>MATE ROV: Underwater Robotics</h3>
-            <span class="dates">2025–26</span>
-          </header>
-          <p class="org">Bangalore Bullsharks (2025), now The Orcas (2026). One team, same members. Self-funded and student-run.</p>
-          <p class="role">CTO &amp; Arm Design Lead (2026) · Software Lead (2025)</p>
-          <p class="result">India national champions in 2025 and 2026, and the only team of ~120 to receive the Sharkpedo Legacy Award at the 2026 World Championship.</p>
-          <ul class="bullets"><li><strong>2025:</strong> No prior competition experience. Our first two ROVs, Leviathan Mark 1 (India nationals) and Leviathan Mark 2 (Worlds), were built for under $2,000 combined. We won India nationals, then competed at the World Championship in Alpena, Michigan, USA as the first Indian team in the Ranger class. Judges awarded us the US Navy Challenge Coin (~4 of ~120 teams). We placed 36th.</li><li><strong>2026:</strong> We built The Orca in about two months for ~$600, against rival budgets of $15,000–20,000. India national champions with a national-record 280/375 points. At the World Championship in Canada, we were the only team of ~120 to receive the Sharkpedo Legacy Award.</li><li>As Arm Design Lead, I designed and built The Orca's single-motor gripper.</li></ul>
-          <p class="spec">Pixhawk 2.4.8 · ArduSub · 6 thrusters, vectored 6-DOF · ESP32 profiling float over ESP-NOW</p>
-          <div class="evidence"><a class="chip" href="https://www.linkedin.com/company/the-orcas/" target="_blank" rel="noopener">Team page <span aria-hidden="true">↗</span></a><a class="chip chip-cert" href="/assets/certificates/2026-mate-rov-worlds-participation.webp" target="_blank" rel="noopener"><span class="visually-hidden">Certificate: </span>2026 World Championship participation certificate</a></div>
-          <a class="tech-link" href="/technical/#the-orca">Technical details <span aria-hidden="true">→</span></a>
+
+        <article class="feature" id="mate-rov">
+          <figure class="print feature-photo"><button class="print-photo" type="button" aria-pressed="false" style="--clip:url(#curl-2);--ar:960/640"><img src="/assets/photos/orca-pool.webp" srcset="/assets/photos/orca-pool-s.webp 640w, /assets/photos/orca-pool.webp 960w" sizes="(min-width: 1100px) 800px, 94vw" width="960" height="640" alt="The Orca underwater in a pool, tilted above its own shadow, with its round clear electronics capsule facing the camera." loading="lazy" decoding="async"><svg class="print-edge" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><path d="M.004 .01C.32 .032 .72 .006 .982 .026C1 .34 .972 .7 .994 .98C.66 1 .34 .966 .02 .994C.002 .7 .024 .3 .004 .01Z"/></svg><span class="visually-hidden">Show in full colour</span></button><figcaption>The Orca<span>May 2026</span></figcaption></figure>
+          <div class="feature-text">
+            <header class="item-head">
+              <h3>MATE ROV: Underwater Robotics</h3>
+              <p class="dates">2025–26</p>
+              <p class="org">Bangalore Bullsharks (2025), now The Orcas (2026). One team, same members. Self-funded and student-run.</p>
+              <p class="role">CTO &amp; Arm Design Lead (2026) · Software Lead (2025)</p>
+            </header>
+            <div class="item-body">
+              <p class="result">India national champions in 2025 and 2026, and the only team of ~120 to receive the Sharkpedo Legacy Award at the 2026 World Championship.</p>
+              <ul class="bullets"><li><strong>2025:</strong> No prior competition experience. Our first two ROVs, Leviathan Mark 1 (India nationals) and Leviathan Mark 2 (Worlds), were built for under $2,000 combined. We won India nationals, then competed at the World Championship in Alpena, Michigan, USA as the first Indian team in the Ranger class. Judges awarded us the US Navy Challenge Coin (~4 of ~120 teams). We placed 36th.</li><li><strong>2026:</strong> We built The Orca in about two months for ~$600, against rival budgets of $15,000–20,000. India national champions with a national-record 280/375 points. At the World Championship in Canada, we were the only team of ~120 to receive the Sharkpedo Legacy Award.</li><li>As Arm Design Lead, I designed and built The Orca's single-motor gripper.</li></ul>
+              <p class="spec">Pixhawk 2.4.8 · ArduSub · 6 thrusters, vectored 6-DOF · ESP32 profiling float over ESP-NOW</p>
+              <div class="evidence"><a class="chip" href="https://theorcas.vercel.app/#about" target="_blank" rel="noopener">The Orcas website<svg class="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 3.5H3.5v9h9V10M9 3h4v4M13 3L7.5 8.5"/></svg></a><a class="chip" href="https://www.linkedin.com/company/the-orcas/" target="_blank" rel="noopener">Team page (LinkedIn)<svg class="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 3.5H3.5v9h9V10M9 3h4v4M13 3L7.5 8.5"/></svg></a><a class="chip" href="/assets/certificates/2026-mate-rov-worlds-participation.webp" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 2h5l3 3v9H4zM9 2v3h3M6 8.5h4M6 11h4"/></svg><span class="visually-hidden">Certificate: </span>2026 World Championship participation certificate</a></div>
+              <a class="tech-link" href="/technical/#the-orca">Technical details <svg class="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2.5 8h11M9 3.5L13.5 8L9 12.5"/></svg></a>
+            </div>
+          </div>
         </article>
-        <article class="card card-flagship" id="blade">
-          
-          <header class="card-head">
-            <h3>BLADE: Botanical Leaf Analysis &amp; Disease Evaluator</h3>
-            <span class="dates">2026</span>
-          </header>
-          <p class="org">Independent research project</p>
-          <p class="role">Lead Engineer &amp; Co-researcher</p>
-          <p class="result">A handheld, fully offline crop-disease scanner. Paper under review.</p>
-          <ul class="bullets"><li>Built on a Raspberry Pi 4B with a 5 MP camera, a touchscreen interface and a custom 3D-printed enclosure. A pretrained MobileNetV2 convolutional neural network classifies a leaf photo into 38 classes (26 diseases, 12 healthy states) across 14 crops.</li><li>The pipeline runs input checks, combines five augmented views of each image (test-time augmentation) and applies confidence thresholds, so the device answers &quot;uncertain&quot; rather than giving a wrong diagnosis.</li><li>I rebuilt the device (camera swap, reworked internal layout, full software audit, Git version control, speed optimization) and redesigned the study as a controlled experiment.</li><li><strong>Research question:</strong> why do plant-disease models that score ~99% on lab images fail in real fields? Is the cause the leaf or the background? BLADE photographs the same leaves while changing one condition at a time (background, framing, lighting), which turns a correlation found in earlier studies into a controlled test.</li></ul>
-          <p class="spec">Raspberry Pi 4B · 38 classes · 14 crops · fully offline</p>
-          
-          <a class="tech-link" href="/technical/#blade">Technical details <span aria-hidden="true">→</span></a>
+      <div class="note-pair">
+        <article class="note note-long" style="--tilt:-0.8deg;--tape-x:24%" id="blade">
+            <header class="item-head">
+              <h3>BLADE: Botanical Leaf Analysis &amp; Disease Evaluator</h3>
+              <p class="dates">2026</p>
+              <p class="org">Independent research project</p>
+              <p class="role">Lead Engineer &amp; Co-researcher</p>
+            </header>
+            <div class="item-body">
+              <p class="result">A handheld, fully offline crop-disease scanner. Paper under review.</p>
+              <ul class="bullets"><li>Built on a Raspberry Pi 4B with a 5 MP camera, a touchscreen interface and a custom 3D-printed enclosure. A pretrained MobileNetV2 convolutional neural network classifies a leaf photo into 38 classes (26 diseases, 12 healthy states) across 14 crops.</li><li>The pipeline runs input checks, combines five augmented views of each image (test-time augmentation) and applies confidence thresholds, so the device answers &quot;uncertain&quot; rather than giving a wrong diagnosis.</li><li>I rebuilt the device (camera swap, reworked internal layout, full software audit, Git version control, speed optimization) and redesigned the study as a controlled experiment.</li><li><strong>Research question:</strong> why do plant-disease models that score ~99% on lab images fail in real fields? Is the cause the leaf or the background? BLADE photographs the same leaves while changing one condition at a time (background, framing, lighting), which turns a correlation found in earlier studies into a controlled test.</li></ul>
+              <p class="spec">Raspberry Pi 4B · 38 classes · 14 crops · fully offline</p>
+
+              <a class="tech-link" href="/technical/#blade">Technical details <svg class="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2.5 8h11M9 3.5L13.5 8L9 12.5"/></svg></a>
+            </div>
         </article>
-        <article class="card card-flagship" id="tech-for-change">
-          
-          <header class="card-head">
-            <h3>Tech for Change Robotics Club</h3>
-            <span class="dates">2025–present</span>
-          </header>
-          <p class="org">Inventure Academy</p>
-          <p class="role">Founder &amp; Instructor</p>
-          <p class="result">The school's first senior robotics club, and one of two of its 20+ clubs run by a student.</p>
-          <ul class="bullets"><li>Launched in the second term of Grade 11. I teach every beginner the basics (electronics, sensors, OpenCV). Students then form groups, build their own projects and present them at the school showcase each term.</li><li>Hit the school's signup cap: 5 students last term, 10 now.</li><li>Projects are meant to be used at school. The electronic voting machine I built will run the 2027 student council elections.</li></ul>
-          
-          
-          <a class="tech-link" href="/technical/#voting-machine">Technical details <span aria-hidden="true">→</span></a>
+        <article class="note note-long note-drop" style="--tilt:1.1deg;--tape-x:62%" id="tech-for-change">
+            <header class="item-head">
+              <h3>Tech for Change Robotics Club</h3>
+              <p class="dates">2025–present</p>
+              <p class="org">Inventure Academy</p>
+              <p class="role">Founder &amp; Instructor</p>
+            </header>
+            <div class="item-body">
+              <p class="result">The school's first senior robotics club, and one of two of its 20+ clubs run by a student.</p>
+              <ul class="bullets"><li>Launched in the second term of Grade 11. I teach every beginner the basics (electronics, sensors, OpenCV). Students then form groups, build their own projects and present them at the school showcase each term.</li><li>Hit the school's signup cap: 5 students last term, 10 now.</li><li>Projects are meant to be used at school. The electronic voting machine I built will run the 2027 student council elections.</li></ul>
+
+              <a class="tech-link" href="/technical/#voting-machine">Technical details <svg class="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2.5 8h11M9 3.5L13.5 8L9 12.5"/></svg></a>
+            </div>
         </article>
       </div>
       <h3 class="subhead">More engineering &amp; research</h3>
-      <div class="cards cards-2">
-        <article class="card" id="wro">
-          
-          <header class="card-head">
-            <h3>WRO Future Engineers: Self-Driving Car</h3>
-            <span class="dates">2024–25</span>
-          </header>
-          <p class="org">World Robot Olympiad India · Team Yo_Zephyrus (2024), team Huayra (2025)</p>
-          <p class="role">Team Lead (2025) · Team Member (2024)</p>
-          <p class="result">19th of 40+ teams at the 2025 national championship.</p>
-          <ul class="bullets"><li>Built self-driving cars over two seasons with Raspberry Pi, OpenCV and Ackermann steering.</li><li>In 2025, built a custom differential from a disassembled RC truck.</li></ul>
-          
-          <div class="evidence"><a class="chip chip-cert" href="/assets/certificates/2025-wro-future-engineers.webp" target="_blank" rel="noopener"><span class="visually-hidden">Certificate: </span>2025 nationals certificate</a></div>
-          <a class="tech-link" href="/technical/#wro-car">Technical details <span aria-hidden="true">→</span></a>
-        </article>
-        <article class="card" id="nrl">
-          
-          <header class="card-head">
-            <h3>National Robotics League (NRL)</h3>
-            <span class="dates">2025–26</span>
-          </header>
-          
-          <p class="role">Team Captain (2025 and 2026)</p>
-          <p class="result">20th of 50 in division (2025). 2026 Bangalore Regional: 8th after qualification, which made us a Squad Captain; quarterfinalists; one of three Tech Titans Award nominees.</p>
-          <ul class="bullets"><li>Designed the robot's full autonomous mode (ESP32, infrared sensors, PID control), using sensors to self-correct its path.</li><li>2026: captained Team Error 404, 10 students, at the Bangalore Regional (20 November 2026).</li></ul>
-          
-          <div class="evidence"><a class="chip chip-cert" href="/assets/certificates/2025-nrl-participation.webp" target="_blank" rel="noopener"><span class="visually-hidden">Certificate: </span>2025 participation certificate</a></div>
-          <a class="tech-link" href="/technical/#nrl-robot">Technical details <span aria-hidden="true">→</span></a>
-        </article>
-        <article class="card" id="house-plants">
-          
-          <header class="card-head">
-            <h3>Which House Plants Actually Improve Indoor Air Quality?</h3>
-            <span class="dates">2024–25</span>
-          </header>
-          <p class="org">Earlier research, Grade 10</p>
-          <p class="role">First author (with two co-authors)</p>
-          <p class="result">Preprint on Zenodo.</p>
-          <ul class="bullets"><li>Before-and-after measurements of CO2, formaldehyde and VOC levels in five rooms after adding common house plants. Found only small reductions.</li></ul>
-          
-          <div class="evidence"><a class="chip" href="https://zenodo.org/records/18411365" target="_blank" rel="noopener">Read the preprint (Zenodo) <span aria-hidden="true">↗</span></a></div>
-          
-        </article>
-        <article class="card" id="roboprenr">
-          
-          <header class="card-head">
-            <h3>Roboprenr Lab &amp; Personal Builds</h3>
-            <span class="dates">2024–26</span>
-          </header>
-          <p class="org">Roboprenr Advanced Learning</p>
-          <p class="role">Lab Student (Grades 10–11) &amp; Independent Maker</p>
-          <p class="result">5 hands-on lab courses completed, A+ in all, from electronics to AI robotics; ROS 2 in progress (completing November 2026).</p>
-          <ul class="bullets"><li>Personal builds: 7 gadgets, including an LCD &quot;kind words&quot; gift for my mom.</li></ul>
-          
-          <div class="evidence"><a class="chip chip-cert" href="/assets/certificates/roboprenr-advanced-electronics.webp" target="_blank" rel="noopener"><span class="visually-hidden">Certificate: </span>Advanced Electronics</a><a class="chip chip-cert" href="/assets/certificates/roboprenr-ai-robotics.webp" target="_blank" rel="noopener"><span class="visually-hidden">Certificate: </span>AI Robotics</a><a class="chip chip-cert" href="/assets/certificates/roboprenr-pcb-designing.webp" target="_blank" rel="noopener"><span class="visually-hidden">Certificate: </span>PCB Designing</a><a class="chip chip-cert" href="/assets/certificates/roboprenr-autonomous-robotics.webp" target="_blank" rel="noopener"><span class="visually-hidden">Certificate: </span>Autonomous Robotics</a><a class="chip chip-cert" href="/assets/certificates/roboprenr-iot.webp" target="_blank" rel="noopener"><span class="visually-hidden">Certificate: </span>IoT</a><a class="chip" href="https://roboprenr.com/contact" target="_blank" rel="noopener">Verify with Roboprenr <span aria-hidden="true">↗</span></a></div>
-          
-        </article>
+      <div class="rows calm">
+          <article class="row" id="wro">
+            <header class="item-head">
+              <h3>WRO Future Engineers: Self-Driving Car</h3>
+              <p class="dates">2024–25</p>
+              <p class="org">World Robot Olympiad India · Team Yo_Zephyrus (2024), team Huayra (2025)</p>
+              <p class="role">Team Lead (2025) · Team Member (2024)</p>
+            </header>
+            <div class="item-body">
+              <p class="result">19th of 40+ teams at the 2025 national championship.</p>
+              <ul class="bullets"><li>Built self-driving cars over two seasons with Raspberry Pi, OpenCV and Ackermann steering.</li><li>In 2025, built a custom differential from a disassembled RC truck.</li></ul>
+
+              <div class="evidence"><a class="chip" href="/assets/certificates/2025-wro-future-engineers.webp" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 2h5l3 3v9H4zM9 2v3h3M6 8.5h4M6 11h4"/></svg><span class="visually-hidden">Certificate: </span>2025 nationals certificate</a></div>
+              <a class="tech-link" href="/technical/#wro-car">Technical details <svg class="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2.5 8h11M9 3.5L13.5 8L9 12.5"/></svg></a>
+            </div>
+          </article>
+          <article class="row" id="nrl">
+            <header class="item-head">
+              <h3>National Robotics League (NRL)</h3>
+              <p class="dates">2025–26</p>
+
+              <p class="role">Team Captain (2025 and 2026)</p>
+            </header>
+            <div class="item-body">
+              <p class="result">20th of 50 in division (2025). 2026 Bangalore Regional: 8th after qualification, which made us a Squad Captain; quarterfinalists; one of three Tech Titans Award nominees.</p>
+              <ul class="bullets"><li>Designed the robot's full autonomous mode (ESP32, infrared sensors, PID control), using sensors to self-correct its path.</li><li>2026: captained Team Error 404, 10 students, at the Bangalore Regional (20 November 2026).</li></ul>
+
+              <div class="evidence"><a class="chip" href="/assets/certificates/2025-nrl-participation.webp" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 2h5l3 3v9H4zM9 2v3h3M6 8.5h4M6 11h4"/></svg><span class="visually-hidden">Certificate: </span>2025 participation certificate</a></div>
+              <a class="tech-link" href="/technical/#nrl-robot">Technical details <svg class="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2.5 8h11M9 3.5L13.5 8L9 12.5"/></svg></a>
+            </div>
+          </article>
+          <article class="row" id="house-plants">
+            <header class="item-head">
+              <h3>Which House Plants Actually Improve Indoor Air Quality?</h3>
+              <p class="dates">2024–25</p>
+              <p class="org">Earlier research, Grade 10</p>
+              <p class="role">First author (with two co-authors)</p>
+            </header>
+            <div class="item-body">
+              <p class="result">Preprint on Zenodo.</p>
+              <ul class="bullets"><li>Before-and-after measurements of CO2, formaldehyde and VOC levels in five rooms after adding common house plants. Found only small reductions.</li></ul>
+
+              <div class="evidence"><a class="chip" href="https://zenodo.org/records/18411365" target="_blank" rel="noopener">Read the preprint (Zenodo)<svg class="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 3.5H3.5v9h9V10M9 3h4v4M13 3L7.5 8.5"/></svg></a></div>
+
+            </div>
+          </article>
+          <article class="row" id="roboprenr">
+            <header class="item-head">
+              <h3>Roboprenr Lab &amp; Personal Builds</h3>
+              <p class="dates">2024–26</p>
+              <p class="org">Roboprenr Advanced Learning</p>
+              <p class="role">Lab Student (Grades 10–11) &amp; Independent Maker</p>
+            </header>
+            <div class="item-body">
+              <p class="result">5 hands-on lab courses completed, A+ in all, from electronics to AI robotics; ROS 2 in progress (completing November 2026).</p>
+              <ul class="bullets"><li>Personal builds: 7 gadgets, including an LCD &quot;kind words&quot; gift for my mom.</li></ul>
+
+              <div class="evidence"><a class="chip" href="/assets/certificates/roboprenr-advanced-electronics.webp" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 2h5l3 3v9H4zM9 2v3h3M6 8.5h4M6 11h4"/></svg><span class="visually-hidden">Certificate: </span>Advanced Electronics</a><a class="chip" href="/assets/certificates/roboprenr-ai-robotics.webp" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 2h5l3 3v9H4zM9 2v3h3M6 8.5h4M6 11h4"/></svg><span class="visually-hidden">Certificate: </span>AI Robotics</a><a class="chip" href="/assets/certificates/roboprenr-pcb-designing.webp" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 2h5l3 3v9H4zM9 2v3h3M6 8.5h4M6 11h4"/></svg><span class="visually-hidden">Certificate: </span>PCB Designing</a><a class="chip" href="/assets/certificates/roboprenr-autonomous-robotics.webp" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 2h5l3 3v9H4zM9 2v3h3M6 8.5h4M6 11h4"/></svg><span class="visually-hidden">Certificate: </span>Autonomous Robotics</a><a class="chip" href="/assets/certificates/roboprenr-iot.webp" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 2h5l3 3v9H4zM9 2v3h3M6 8.5h4M6 11h4"/></svg><span class="visually-hidden">Certificate: </span>IoT</a><a class="chip" href="https://roboprenr.com/contact" target="_blank" rel="noopener">Verify with Roboprenr<svg class="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 3.5H3.5v9h9V10M9 3h4v4M13 3L7.5 8.5"/></svg></a></div>
+
+            </div>
+          </article>
       </div>
+      <p class="more"><a class="btn btn-secondary" href="/portfolio/">See the portfolio <svg class="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2.5 8h11M9 3.5L13.5 8L9 12.5"/></svg></a></p>
       </div>
     </details>
   </section>
+<svg class="pen pen-down to-section" viewBox="0 0 60 110" data-draw aria-hidden="true" focusable="false"><path pathLength="1" style="--i:0" d="M34 4C22 34 44 56 30 102"/><path pathLength="1" style="--i:1" d="M16 86L30 104L42 84"/></svg>
 
   <section id="leadership" class="section">
     <details class="collapsible" open>
-      <summary class="section-head"><h2>Leadership &amp; Service</h2><span class="chevron" aria-hidden="true"></span></summary>
+      <summary class="section-head"><h2>Leadership &amp; Service</h2><span class="fold"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 6l5 5l5-5"/></svg></span></summary>
       <div class="collapsible-body">
-      <div class="cards cards-2">
-        <article class="card" id="student-council">
-          <header class="card-head">
-            <h3>Student Council</h3>
-            <span class="dates">2026–27</span>
-          </header>
-          <p class="org">Inventure Academy</p>
-          <p class="role">House Sports Captain &amp; Beyond Academics Captain, Adventurers House</p>
-          <ul class="bullets"><li>Co-ran the swim meet (200 athletes; our house won 1st), the parent-teacher day (350 attendees) and the Tournament of Minds (500 attendees).</li><li>Now organizing Sports Day (800 attendees, November 2026).</li></ul>
+      <div class="note-trio">
+        <article class="note note-long" style="--tilt:0.9deg;--tape-x:56%" id="student-council">
+            <header class="item-head">
+              <h3>Student Council</h3>
+              <p class="dates">2026–27</p>
+              <p class="org">Inventure Academy</p>
+              <p class="role">House Sports Captain &amp; Beyond Academics Captain, Adventurers House</p>
+            </header>
+            <div class="item-body">
+
+              <ul class="bullets"><li>Co-ran the swim meet (200 athletes; our house won 1st), the parent-teacher day (350 attendees) and the Tournament of Minds (500 attendees).</li><li>Organized Sports Day (800 attendees, November 2026).</li></ul>
+
+            </div>
         </article>
-        <article class="card" id="project-vita">
-          <header class="card-head">
-            <h3>Project Vita</h3>
-            <span class="dates">2023–present</span>
-          </header>
-          <p class="org">Student-run nonprofit, co-founded in Grade 9</p>
-          <p class="role">Co-founder; On-Site Server &amp; Social Media Support</p>
-          <ul class="bullets"><li>Ran 9+ food stalls raising ~$10,000 for 5 causes, including CareForAll medical camps for ~750 children.</li><li>I plan stall logistics, run the cash counter and design posters. Vita raises the money; partner organizations such as CareForAll run the camps.</li></ul>
+        <article class="note note-long" style="--tilt:-1.2deg;--tape-x:30%" id="project-vita">
+            <header class="item-head">
+              <h3>Project Vita</h3>
+              <p class="dates">2023–present</p>
+              <p class="org">Student-run nonprofit, co-founded in Grade 9</p>
+              <p class="role">Co-founder; On-Site Server &amp; Social Media Support</p>
+            </header>
+            <div class="item-body">
+
+              <ul class="bullets"><li>Ran 9+ food stalls raising ~$10,000 for 5 causes, including CareForAll medical camps for ~750 children.</li><li>I plan stall logistics, run the cash counter and design posters. Vita raises the money; partner organizations such as CareForAll run the camps.</li></ul>
+
+            </div>
         </article>
-        <article class="card" id="changemaker">
-          <header class="card-head">
-            <h3>Changemaker Committee</h3>
-            <span class="dates">2025–26</span>
-          </header>
-          <p class="org">Inventure Academy</p>
-          <p class="role">Member; Emcee, Changemaker Challenge Round 2</p>
-          <ul class="bullets"><li>Served on the school's Changemaker Committee for the full year and emceed Round 2 of the Changemaker Challenge.</li></ul>
+        <article class="note note-long" style="--tilt:1.6deg;--tape-x:48%" id="changemaker">
+            <header class="item-head">
+              <h3>Changemaker Committee</h3>
+              <p class="dates">2025–26</p>
+              <p class="org">Inventure Academy</p>
+              <p class="role">Member; Emcee, Changemaker Challenge Round 2</p>
+            </header>
+            <div class="item-body">
+
+              <ul class="bullets"><li>Served on the school's Changemaker Committee for the full year and emceed Round 2 of the Changemaker Challenge.</li></ul>
+
+            </div>
         </article>
       </div>
       </div>
@@ -203,64 +253,70 @@
 
   <section id="activities" class="section">
     <details class="collapsible" open>
-      <summary class="section-head"><h2>Other Activities</h2><span class="chevron" aria-hidden="true"></span></summary>
+      <summary class="section-head"><h2>Other Activities</h2><span class="fold"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 6l5 5l5-5"/></svg></span></summary>
       <div class="collapsible-body">
-      <div class="cards cards-3">
-        <article class="card" id="content">
-          <header class="card-head">
-            <h3>Content Creation</h3>
-            
-          </header>
-          
-          
-          <ul class="bullets"><li>Instagram @dakshdoesrobotics: robotics builds (20+ posts, ~2,000 followers since 2025).</li><li>YouTube gaming channel: 100+ videos, 120k+ views, ~550 subscribers.</li></ul>
-        </article>
-        <article class="card" id="football">
-          <header class="card-head">
-            <h3>Interhouse Football</h3>
-            
-          </header>
-          
-          
-          <ul class="bullets"><li>Every interhouse tournament since Grade 8: 2 silver, 1 bronze.</li><li>Moved from right-back to right midfielder; led my team in assists (Grade 11).</li></ul>
-        </article>
-        <article class="card" id="mun">
-          <header class="card-head">
-            <h3>Model United Nations</h3>
-            
-          </header>
-          
-          
-          <ul class="bullets"><li>Delegate at 3 conferences: South Korea (2023), North Korea (2024), and Germany on the UN Security Council at INMUN (2025).</li></ul>
-        </article>
-      </div>
+      <div class="rows calm">
+          <article class="row" id="content">
+            <header class="item-head">
+              <h3>Content Creation</h3>
+
+            </header>
+            <div class="item-body">
+
+              <ul class="bullets"><li>Instagram @dakshdoesrobotics: robotics builds (20+ posts, ~2,000 followers since 2025).</li><li>YouTube gaming channel: 100+ videos, 120k+ views, ~550 subscribers.</li></ul>
+
+            </div>
+          </article>
+          <article class="row" id="football">
+            <header class="item-head">
+              <h3>Interhouse Football</h3>
+
+            </header>
+            <div class="item-body">
+
+              <ul class="bullets"><li>Every interhouse tournament since Grade 8: 2 silver, 1 bronze.</li><li>Moved from right-back to right midfielder; led my team in assists (Grade 11).</li></ul>
+
+            </div>
+          </article>
+          <article class="row" id="mun">
+            <header class="item-head">
+              <h3>Model United Nations</h3>
+
+            </header>
+            <div class="item-body">
+
+              <ul class="bullets"><li>Delegate at 3 conferences: South Korea (2023), North Korea (2024), and Germany on the UN Security Council at INMUN (2025).</li></ul>
+
+            </div>
+          </article>
       <p class="interests"><strong>Interests:</strong> Football, swimming, building things, Pokémon cards.</p>
+      </div>
       </div>
     </details>
   </section>
 
   <section id="academics" class="section">
     <div class="section-head"><h2>Academics</h2></div>
-    <dl class="facts-list">
+    <dl class="facts-list calm">
       <div><dt>School</dt><dd>Inventure Academy, Bengaluru, India. Cambridge curriculum. Class of 2027.</dd></div>
       <div><dt>Current courses (Grade 12)</dt><dd>A Level Mathematics, Physics, Chemistry, Computer Science; AS Level English Language.</dd></div>
-      <div><dt>Cambridge AS Level (June 2026)</dt><dd>Physics <span class="grade">A</span>, Chemistry <span class="grade">A</span>, Computer Science <span class="grade">A</span>, Mathematics <span class="grade">B</span><span class="note">Retaking AS Mathematics, Oct/Nov 2026 series (result January 2027).</span></dd></div>
-      <div><dt>Cambridge IGCSE (2025)</dt><dd><span class="grade">A*</span> Mathematics (Extended), Physics, Chemistry, Computer Science<br><span class="grade">A</span> English Language, English Literature, Economics<br><span class="grade">B</span> French<span class="note">Cambridge ICE Distinction; Extended Mathematics class topper (Grade 10).</span></dd></div>
-      <div><dt>SAT</dt><dd><span class="grade">1500</span> (superscore; Math 800, Reading &amp; Writing 700)<span class="note">Next sitting: November 2026.</span></dd></div>
-      <div><dt>AP Computer Science A</dt><dd><span class="grade">5</span><span class="note">Self-studied, Grade 10; Inventure offers no AP courses.</span></dd></div>
+      <div><dt>Cambridge AS Level (June 2026)</dt><dd>Physics <span class="grade">A</span>, Chemistry <span class="grade">A</span>, Computer Science <span class="grade">A</span>, Mathematics <span class="grade">B</span><span class="aside">Retaking AS Mathematics, Oct/Nov 2026 series (result January 2027).</span></dd></div>
+      <div><dt>Cambridge IGCSE (2025)</dt><dd><span class="grade">A*</span> Mathematics (Extended), Physics, Chemistry, Computer Science<br><span class="grade">A</span> English Language, English Literature, Economics<br><span class="grade">B</span> French<span class="aside">Cambridge ICE Distinction; Extended Mathematics class topper (Grade 10).</span></dd></div>
+      <div><dt>SAT</dt><dd><span class="grade">1580</span> (superscore; Math 800, Reading &amp; Writing 780)</dd></div>
+      <div><dt>AP Computer Science A</dt><dd><span class="grade">5</span><span class="aside">Self-studied, Grade 10; Inventure offers no AP courses.</span></dd></div>
     </dl>
   </section>
 
   <section id="honors" class="section">
     <div class="section-head"><h2>Honors &amp; Awards</h2></div>
-    <ol class="honors">
+    <ol class="honors calm">
       <li><span class="honor-text">Sharkpedo Legacy Award, MATE ROV World Championship (sole recipient, ~120 teams)</span><span class="dates">2026</span></li>
       <li><span class="honor-text">US Navy Challenge Coin, MATE ROV World Championship (~4 of ~120 teams)</span><span class="dates">2025</span></li>
       <li><span class="honor-text">1st place, MATE ROV India Nationals (national record 280/375 in 2026)</span><span class="dates">2025, 2026</span></li>
       <li><span class="honor-text">Harvard Crimson Global Quiz Bowl, Computer Science (High School): Global Third Place, Team</span><span class="dates">2025</span></li>
       <li><span class="honor-text">AP Computer Science A: 5</span><span class="dates">2025</span></li>
       <li><span class="honor-text">Cambridge ICE Distinction; IGCSE Extended Mathematics class topper</span><span class="dates">2025</span></li>
-      <li><span class="honor-text">iCode Global Hackathon (Python): national finalist <a class="chip chip-cert chip-sm" href="/assets/certificates/2025-icode-hackathon-nationals.webp" target="_blank" rel="noopener">Certificate</a></span><span class="dates">2025</span></li>
+      <li><span class="honor-text">iCode Global Hackathon (Python): national finalist <a class="chip" href="/assets/certificates/2025-icode-hackathon-nationals.webp" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 2h5l3 3v9H4zM9 2v3h3M6 8.5h4M6 11h4"/></svg>Certificate</a></span><span class="dates">2025</span></li>
     </ol>
   </section>
 </main>
@@ -270,11 +326,13 @@
     <div class="footer-links">
       <a href="mailto:mailtodakshsingh@gmail.com">mailtodakshsingh@gmail.com</a>
       <a href="https://www.linkedin.com/in/daksh-singh-innovator/" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://www.linkedin.com/company/the-orcas/" target="_blank" rel="noopener">The Orcas (team page)</a>
+      <a href="https://theorcas.vercel.app/#about" target="_blank" rel="noopener">The Orcas (website)</a>
+      <a href="https://www.linkedin.com/company/the-orcas/" target="_blank" rel="noopener">The Orcas (LinkedIn team page)</a>
+      <a href="/portfolio/">Portfolio</a>
       <a href="/technical/">Technical Projects</a>
       <a href="/resume/">Resume (web version)</a>
     </div>
-    <p>Last updated: October 2026</p>
+    <p>Last updated: December 2026</p>
   </div>
 </footer>
 

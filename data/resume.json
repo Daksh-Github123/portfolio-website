@@ -1,6 +1,6 @@
 {
   "meta": {
-    "lastUpdated": "October 2026",
+    "lastUpdated": "December 2026",
     "siteUrl": "https://portfolio-website-gamma-ivory-77.vercel.app",
     "siteUrlLabel": "portfolio-website-gamma-ivory-77.vercel.app",
     "pdfFile": "Daksh_Singh_Resume.pdf",
@@ -15,6 +15,7 @@
     "emailOnPdf": true,
     "linkedin": "https://www.linkedin.com/in/daksh-singh-innovator/",
     "teamPage": "https://www.linkedin.com/company/the-orcas/",
+    "teamSite": "https://theorcas.vercel.app/#about",
     "teamPageLabel": "linkedin.com/company/the-orcas"
   },
   "headlineFacts": [
@@ -52,7 +53,12 @@
       "spec": "Pixhawk 2.4.8 · ArduSub · 6 thrusters, vectored 6-DOF · ESP32 profiling float over ESP-NOW",
       "evidence": [
         {
-          "label": "Team page",
+          "label": "The Orcas website",
+          "href": "https://theorcas.vercel.app/#about",
+          "external": true
+        },
+        {
+          "label": "Team page (LinkedIn)",
           "href": "https://www.linkedin.com/company/the-orcas/",
           "external": true
         },
@@ -261,7 +267,7 @@
       "dates": "2026–27",
       "bullets": [
         "Co-ran the swim meet (200 athletes; our house won 1st), the parent-teacher day (350 attendees) and the Tournament of Minds (500 attendees).",
-        "Now organizing Sports Day (800 attendees, November 2026)."
+        "Organized Sports Day (800 attendees, November 2026)."
       ],
       "pdf": {
         "role": "House Sports Captain & Beyond Academics Captain, Adventurers House",
@@ -384,9 +390,8 @@
       "pdfSuffix": "ICE Distinction"
     },
     "sat": {
-      "score": "1500",
-      "detail": "superscore; Math 800, Reading & Writing 700",
-      "siteNote": "Next sitting: November 2026."
+      "score": "1580",
+      "detail": "superscore; Math 800, Reading & Writing 780"
     },
     "ap": {
       "label": "AP Computer Science A",
@@ -432,6 +437,7 @@
   "technicalProjects": [
     {
       "id": "the-orca",
+      "photos": {"header": "orca-pool", "Mechanical": "orca-bench", "Profiling float": "profiling-float"},
       "toc": "The Orca (2026)",
       "name": "The Orca",
       "years": "2026",
@@ -554,7 +560,12 @@
       "result": "India national champions with a national-record 280/375 points; Sharkpedo Legacy Award at the 2026 World Championship.",
       "evidence": [
         {
-          "label": "Team page",
+          "label": "The Orcas website",
+          "href": "https://theorcas.vercel.app/#about",
+          "external": true
+        },
+        {
+          "label": "Team page (LinkedIn)",
           "href": "https://www.linkedin.com/company/the-orcas/",
           "external": true
         },
@@ -562,11 +573,17 @@
           "label": "2026 World Championship participation certificate",
           "href": "/assets/certificates/2026-mate-rov-worlds-participation.webp",
           "cert": true
+        },
+        {
+          "label": "The Orca code (GitHub)",
+          "href": "https://github.com/BMWareSPEEDY/MATEROV_26_codes",
+          "external": true
         }
       ]
     },
     {
       "id": "leviathans",
+      "photos": {"header": "leviathan-mark-2-underwater", "Mechanical": "leviathan-mark-2-claw"},
       "toc": "Leviathan Mk 1 & Mk 2 (2025)",
       "name": "Leviathan Mark 1 & Mark 2",
       "years": "2025",
@@ -588,7 +605,7 @@
         ],
         [
           "Manipulator",
-          "Single-moving-jaw clamp, motor-driven lead screw"
+          "Mark 1: single-moving-jaw clamp, motor-driven lead screw · Mark 2: servo-driven claw"
         ],
         [
           "Control",
@@ -597,7 +614,7 @@
       ],
       "diagrams": [
         {
-          "title": "Leviathan: clamp",
+          "title": "Leviathan Mark 1: clamp",
           "nodes": [
             {
               "label": "ESP32 control box"
@@ -623,7 +640,7 @@
       "subsystems": [
         [
           "Mechanical",
-          "Both ROVs were built largely from PVC pipe, for under $2,000 combined. Clamp: a motor turns a lead screw that moves one jaw to open and close it, while the other jaw stays fixed."
+          "Both ROVs were built largely from PVC pipe, for under $2,000 combined. Mark 1 clamp: a motor turns a lead screw that moves one jaw to open and close it, while the other jaw stays fixed. Mark 2 replaced it with a white claw driven by a servo."
         ]
       ],
       "decisions": [],
@@ -635,7 +652,12 @@
       "result": "India national champions; first Indian team in the Ranger class at the World Championship; US Navy Challenge Coin.",
       "evidence": [
         {
-          "label": "Team page",
+          "label": "The Orcas website",
+          "href": "https://theorcas.vercel.app/#about",
+          "external": true
+        },
+        {
+          "label": "Team page (LinkedIn)",
           "href": "https://www.linkedin.com/company/the-orcas/",
           "external": true
         }
@@ -778,6 +800,7 @@
     },
     {
       "id": "wro-car",
+      "photos": {"header": "huayra-side", "Drivetrain": "huayra-differential"},
       "toc": "WRO self-driving car",
       "name": "WRO Future Engineers self-driving car",
       "years": "2024, 2025",
@@ -885,6 +908,16 @@
           "label": "2025 nationals certificate",
           "href": "/assets/certificates/2025-wro-future-engineers.webp",
           "cert": true
+        },
+        {
+          "label": "Huayra code (GitHub)",
+          "href": "https://github.com/aashrithchittamuru/WRO2025_Huayra",
+          "external": true
+        },
+        {
+          "label": "Zephyrus code (GitHub)",
+          "href": "https://github.com/Daksh-Github123/WRO2024-YO_Zephyrus",
+          "external": true
         }
       ]
     },
@@ -968,6 +1001,7 @@
     },
     {
       "id": "voting-machine",
+      "photos": {"header": "voting-machine-panel"},
       "toc": "Electronic voting machine",
       "name": "Electronic voting machine",
       "years": "2025–26",
@@ -1044,6 +1078,142 @@
       "text": "Two line-follower robots, a remote-control car with no microcontroller, a stopwatch, a thermometer and a light-up spin toy."
     }
   ],
+  "portfolio": [
+    {
+      "slug": "blade",
+      "name": "B.L.A.D.E.",
+      "years": "2026",
+      "role": "Lead Engineer & Co-researcher",
+      "line": "A handheld, fully offline crop-disease scanner that classifies a leaf photo, or answers \"uncertain\" instead of guessing.",
+      "technicalId": "blade"
+    },
+    {
+      "slug": "the-orca",
+      "name": "The Orca ROV",
+      "years": "2026",
+      "role": "CTO & Arm Design Lead",
+      "line": "Our 2026 underwater ROV, built in about two months for ~$600, against rival budgets of $15,000–20,000.",
+      "technicalId": "the-orca",
+      "photo": "orca-bench"
+    },
+    {
+      "slug": "huayra",
+      "name": "Huayra",
+      "years": "2025",
+      "role": "Team Lead",
+      "line": "Our 2025 self-driving car for WRO Future Engineers, with a custom differential built from a disassembled RC truck.",
+      "technicalId": "wro-car",
+      "photo": "huayra-top"
+    },
+    {
+      "slug": "leviathan",
+      "name": "Leviathan Mark I & II",
+      "years": "2025",
+      "role": "Software Lead",
+      "line": "Our first two ROVs. Mark 1 competed at India nationals and Mark 2 at the World Championship in Alpena, Michigan.",
+      "technicalId": "leviathans",
+      "photo": "leviathan-mark-2-underwater"
+    },
+    {
+      "slug": "zephyrus",
+      "name": "Zephyrus",
+      "years": "2024",
+      "role": "Team Member",
+      "line": "Our 2024 self-driving car for WRO Future Engineers, with Ackermann steering and a Lego differential.",
+      "technicalId": "wro-car"
+    },
+    {
+      "slug": "voting-machine",
+      "name": "Voting Machine",
+      "years": "2025–26",
+      "role": "Builder",
+      "line": "An RFID-based voting machine built on a dual-microcontroller setup. It will run the 2027 student council elections; it hasn't been used in an election yet.",
+      "technicalId": "voting-machine",
+      "photo": "voting-machine-panel"
+    }
+  ],
+  "photos": {
+    "orca-pool": {
+      "w": 960,
+      "h": 640,
+      "sw": 640,
+      "label": "The Orca",
+      "date": "May 2026",
+      "alt": "The Orca underwater in a pool, tilted above its own shadow, with its round clear electronics capsule facing the camera."
+    },
+    "orca-bench": {
+      "w": 1220,
+      "h": 750,
+      "sw": 640,
+      "label": "The Orca",
+      "date": "May 2026",
+      "alt": "The Orca on a workbench, seen from the front: two black side plates joined by threaded rods, a clear round capsule in the middle and a thruster on each side."
+    },
+    "orca-cutout": {
+      "w": 1140,
+      "h": 620,
+      "sw": 640,
+      "label": "The Orca",
+      "date": "May 2026",
+      "alt": "The Orca seen from the front, cut out from its background: two black side plates joined by threaded rods, a clear round capsule in the middle and a thruster on each side."
+    },
+    "profiling-float": {
+      "w": 620,
+      "h": 930,
+      "sw": 360,
+      "label": "Profiling float, DC-thruster backup",
+      "date": "May 2026",
+      "alt": "An orange tube-shaped float upright underwater, with a small propeller on each side."
+    },
+    "leviathan-mark-2-underwater": {
+      "w": 1440,
+      "h": 900,
+      "sw": 720,
+      "label": "Leviathan Mark 2",
+      "date": "June 2025",
+      "alt": "Leviathan Mark 2 underwater in a tiled pool: a box-shaped frame of white PVC pipe with a white claw at one corner."
+    },
+    "leviathan-mark-2-claw": {
+      "w": 860,
+      "h": 820,
+      "sw": 480,
+      "label": "Leviathan Mark 2, claw",
+      "date": "June 2025",
+      "alt": "Close-up of Leviathan Mark 2's white claw, with two curved jaws and pieces of black foam as padding."
+    },
+    "huayra-top": {
+      "w": 1240,
+      "h": 830,
+      "sw": 640,
+      "label": "Huayra",
+      "date": "September 2025",
+      "alt": "Huayra, a self-driving car, seen from above: circuit boards and wiring between two large rear wheels and two small front wheels."
+    },
+    "huayra-side": {
+      "w": 1320,
+      "h": 660,
+      "sw": 640,
+      "label": "Huayra",
+      "date": "September 2025",
+      "alt": "Huayra from the side: a large rear wheel, a small front wheel, and the motor and wiring between them."
+    },
+    "huayra-differential": {
+      "w": 1070,
+      "h": 520,
+      "sw": 640,
+      "label": "Huayra, differential",
+      "date": "July 2025",
+      "alt": "The differential for Huayra: a ring gear and housing between two black drive shafts, with a small bevel gear beside it."
+    },
+    "voting-machine-panel": {
+      "w": 900,
+      "h": 704,
+      "sw": 480,
+      "label": "Voting machine, during wiring",
+      "date": "February 2026",
+      "alt": "The back of the voting machine's button panel during wiring, with ten blue push buttons in two columns and loose jumper wires."
+    }
+  },
   "interestsOnPdf": false,
   "pdfSkills": "Python, OpenCV, Raspberry Pi, ESP32, Pixhawk/ArduSub, Onshape, PCB design, 3D printing"
 }
