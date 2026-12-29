@@ -9,12 +9,12 @@
   confirm the new content is served (no stale cache).
 
 ## Blueprint redesign (on the preview branch, waiting for Daksh's approval)
-- New look on every page except the resume page and PDF, plus a Portfolio page and six project pages.
+- New look on every page except the resume page and PDF, plus a Portfolio page.
 - Facts updated: SAT 1580 superscore, Sports Day in the past tense, Leviathan Mark 1 lead-screw clamp and
   Mark 2 servo-driven claw, "Last updated" date.
 - Links added: The Orcas website, and public code for The Orca, Huayra and Zephyrus.
-- The six project pages are short "in progress" pages. `projectPagesLive` in `scripts/build.mjs` decides whether
-  the Portfolio page links to them (true) or straight to Technical Projects (false).
+- The Portfolio page links straight to Technical Projects, per Daksh. The six short "in progress" project pages
+  are switched off (`projectPagesLive` in `scripts/build.mjs`) until full ones are written.
 - No underwater clip: none of the available clips was clean enough, so the page uses photos only.
 
 ## Review round 4: done (promoted)
@@ -53,4 +53,4 @@ These stay out; the site ships without them.
 Before each update: regenerate the PDF (`npm run resume:pdf`) and confirm it is still one page.
 - AS Maths retake result (Jan 2027): replace the B and remove the retake note.
 - Roboprenr ROS 2 course: the site still says "completing November 2026"; update the website and PDF lines once Daksh confirms.
-- Replace the six "in progress" project pages with full ones.
+- Write the six full project pages, then set `projectPagesLive` to `true`.

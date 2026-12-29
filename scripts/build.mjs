@@ -7,7 +7,7 @@ import { esc, svgDefs, photoPrint, stickyNote, penLine, downArrow, icons, orcaCu
 
 // true: the portfolio wall links to the six project pages. false: it links to Technical Projects
 // and the project pages are not built.
-const projectPagesLive = true;
+const projectPagesLive = false;
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const d = JSON.parse(readFileSync(join(root, 'data', 'resume.json'), 'utf8'));

@@ -42,9 +42,9 @@ the blue tint is added in `public/css/styles.css`. Labels, dates and description
 
 ## Project pages
 
-The `portfolio` list in `data/resume.json` sets the order and text of the Portfolio page. Set
-`projectPagesLive` at the top of `scripts/build.mjs` to `false` to link it to Technical Projects instead of
-the six project pages; the build then removes those pages.
+The `portfolio` list in `data/resume.json` sets the order and text of the Portfolio page. It
+links to Technical Projects. When the six full project pages are ready, set `projectPagesLive` at the top of
+`scripts/build.mjs` to `true` to build them and link to them instead.
 
 ## Deploying safely
 
