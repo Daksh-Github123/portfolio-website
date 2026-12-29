@@ -8,7 +8,7 @@
 - After each promotion: load `/`, `/technical/`, `/resume/`, `/Daksh_Singh_Resume.pdf` on the production URL and
   confirm the new content is served (no stale cache).
 
-## Blueprint redesign (on the preview branch, waiting for Daksh's approval)
+## Blueprint redesign (live at dakshsingh.build since December 30, 2026)
 - New look on every page except the resume page and PDF, plus a Portfolio page.
 - Facts updated: SAT 1580 superscore, Sports Day in the past tense, Leviathan Mark 1 lead-screw clamp and
   Mark 2 servo-driven claw, "Last updated" date.

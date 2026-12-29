@@ -2,7 +2,9 @@
 
 Portfolio site and downloadable resume for US university applications (Mechanical Engineering).
 
-**Live URL (in submitted applications — never rename or remove):**
+**Live site:** https://dakshsingh.build
+
+**Older version (in submitted applications; never change, rename or remove):**
 https://portfolio-website-gamma-ivory-77.vercel.app
 
 ## How it works
@@ -48,8 +50,9 @@ links to Technical Projects. When the six full project pages are ready, set `pro
 
 ## Deploying safely
 
-Production deploys from `claude/daksh-portfolio-site-i0r0eo`. Do work on a separate branch, which
-gives a Vercel preview URL; merge into the production branch only after Daksh approves.
+- `claude/daksh-portfolio-site-i0r0eo-preview` goes public on dakshsingh.build as soon as it is pushed. For work
+  that needs a look first, push another branch, which gives a private Vercel preview URL.
+- `claude/daksh-portfolio-site-i0r0eo` serves the older address, which is in submitted applications. Do not push to it.
 
 ## Adding a certificate
 
