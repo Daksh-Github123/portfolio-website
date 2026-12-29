@@ -15,7 +15,6 @@
     "emailOnPdf": true,
     "linkedin": "https://www.linkedin.com/in/daksh-singh-innovator/",
     "teamPage": "https://www.linkedin.com/company/the-orcas/",
-    "teamSite": "https://theorcas.vercel.app/#about",
     "teamPageLabel": "linkedin.com/company/the-orcas"
   },
   "headlineFacts": [
@@ -52,11 +51,6 @@
       ],
       "spec": "Pixhawk 2.4.8 · ArduSub · 6 thrusters, vectored 6-DOF · ESP32 profiling float over ESP-NOW",
       "evidence": [
-        {
-          "label": "The Orcas website",
-          "href": "https://theorcas.vercel.app/#about",
-          "external": true
-        },
         {
           "label": "Team page (LinkedIn)",
           "href": "https://www.linkedin.com/company/the-orcas/",
@@ -560,11 +554,6 @@
       "result": "India national champions with a national-record 280/375 points; Sharkpedo Legacy Award at the 2026 World Championship.",
       "evidence": [
         {
-          "label": "The Orcas website",
-          "href": "https://theorcas.vercel.app/#about",
-          "external": true
-        },
-        {
           "label": "Team page (LinkedIn)",
           "href": "https://www.linkedin.com/company/the-orcas/",
           "external": true
@@ -651,11 +640,6 @@
       ],
       "result": "India national champions; first Indian team in the Ranger class at the World Championship; US Navy Challenge Coin.",
       "evidence": [
-        {
-          "label": "The Orcas website",
-          "href": "https://theorcas.vercel.app/#about",
-          "external": true
-        },
         {
           "label": "Team page (LinkedIn)",
           "href": "https://www.linkedin.com/company/the-orcas/",

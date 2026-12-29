@@ -81,7 +81,6 @@ const footer = `
     <div class="footer-links">
       <a href="mailto:${esc(d.person.email)}">${esc(d.person.email)}</a>
       <a href="${esc(d.person.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="${esc(d.person.teamSite)}" target="_blank" rel="noopener">The Orcas (website)</a>
       <a href="${esc(d.person.teamPage)}" target="_blank" rel="noopener">The Orcas (LinkedIn team page)</a>
       <a href="/portfolio/">Portfolio</a>
       <a href="/technical/">Technical Projects</a>

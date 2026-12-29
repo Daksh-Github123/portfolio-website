@@ -12,7 +12,7 @@
 - New look on every page except the resume page and PDF, plus a Portfolio page.
 - Facts updated: SAT 1580 superscore, Sports Day in the past tense, Leviathan Mark 1 lead-screw clamp and
   Mark 2 servo-driven claw, "Last updated" date.
-- Links added: The Orcas website, and public code for The Orca, Huayra and Zephyrus.
+- Links added: public code for The Orca, Huayra and Zephyrus. No link to The Orcas website, per Daksh.
 - The Portfolio page links straight to Technical Projects, per Daksh. The six short "in progress" project pages
   are switched off (`projectPagesLive` in `scripts/build.mjs`) until full ones are written.
 - No underwater clip: none of the available clips was clean enough, so the page uses photos only.
