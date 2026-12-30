@@ -4,6 +4,9 @@
   "installCommand": "echo 'prebuilt static site: no install needed'",
   "buildCommand": "echo 'prebuilt static site: run npm run resume:pdf locally and commit public/'",
   "outputDirectory": "public",
+  "redirects": [
+    { "source": "/(technical|portfolio)(/.*)?", "destination": "/?projects", "permanent": false }
+  ],
   "headers": [
     {
       "source": "/Daksh_Singh_Resume.pdf",

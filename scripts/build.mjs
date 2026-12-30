@@ -1,13 +1,9 @@
-// Renders the home, portfolio, project, technical and resume pages into public/
+// Renders the home and resume pages into public/
 // from data/resume.json (the single source of truth).
-import { readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { esc, svgDefs, photoPrint, stickyNote, penLine, downArrow, icons, orcaCutout } from './blueprint.mjs';
-
-// true: the portfolio wall links to the six project pages. false: it links to Technical Projects
-// and the project pages are not built.
-const projectPagesLive = false;
+import { esc, svgDefs, photoPrint, stickyNote, handwritten, penLine, downArrow, icons, orcaCutout } from './blueprint.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const d = JSON.parse(readFileSync(join(root, 'data', 'resume.json'), 'utf8'));
@@ -41,30 +37,21 @@ const head = (title, description) => `<!DOCTYPE html>
 ${svgDefs}
 `;
 
-// page: 'home' | 'portfolio' | 'project' | 'technical'. On home, in-page links are #anchors; elsewhere they point back to /.
-const nav = (page) => {
-  const home = page === 'home' ? '' : '/';
+const nav = () => {
   const links = [
-    [`${home}#projects`, 'Projects'],
-    ['/portfolio/', 'Portfolio'],
-    ['/technical/', 'Technical Projects'],
-    [`${home}#leadership`, 'Leadership'],
-    [`${home}#academics`, 'Academics'],
-    [`${home}#honors`, 'Honors'],
+    ['#projects', 'Projects'],
+    ['#leadership', 'Leadership'],
+    ['#activities', 'Other Extracurriculars'],
+    ['#academics', 'Academics'],
+    ['#honors', 'Honors'],
   ];
   return `
 <nav class="nav" aria-label="Main">
   <div class="nav-inner">
-    <a class="nav-brand" href="${page === 'home' ? '#top' : '/'}">${esc(d.person.name)}</a>
+    <a class="nav-brand" href="#top">${esc(d.person.name)}</a>
     <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">Menu</button>
-    <div class="nav-links" id="navLinks">${links
-      .map(([href, label]) => {
-        const here = `/${page}/` === href;
-        const active = here || (page === 'project' && href === '/portfolio/');
-        return `
-      <a href="${href}"${active ? ' class="active"' : ''}${here ? ' aria-current="page"' : ''}>${label}</a>`;
-      })
-      .join('')}
+    <div class="nav-links" id="navLinks">${links.map(([href, label]) => `
+      <a href="${href}">${label}</a>`).join('')}
     </div>
     <div class="nav-actions">
       <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to the white paper version">Paper</button>
@@ -82,8 +69,6 @@ const footer = `
       <a href="mailto:${esc(d.person.email)}">${esc(d.person.email)}</a>
       <a href="${esc(d.person.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>
       <a href="${esc(d.person.teamPage)}" target="_blank" rel="noopener">The Orcas (LinkedIn team page)</a>
-      <a href="/portfolio/">Portfolio</a>
-      <a href="/technical/">Technical Projects</a>
       <a href="/resume/">Resume (web version)</a>
     </div>
     <p>Last updated: ${esc(d.meta.lastUpdated)}</p>
@@ -107,36 +92,74 @@ const evidence = (items = []) =>
 
 // ---------- Home page ----------
 
-const techLink = (p) =>
-  p.technical ? `<a class="tech-link" href="/technical/#${esc(p.technical)}">Technical details ${icons.next}</a>` : '';
+// shown: a photo the project already shows above the write-up, so it isn't repeated inside.
+const writeups = (p, shown) => (p.technical || []).map((id) => writeup(d.technicalProjects.find((t) => t.id === id), shown)).join('');
 const bulletList = (items) => `<ul class="bullets">${items.map((b) => `<li>${md(b)}</li>`).join('')}</ul>`;
 
 // Title block and body shared by the photo feature, the notes and the compact list.
-const itemHead = (x) => `
+const itemHead = (x, { strip = false } = {}) => `
             <header class="item-head">
-              <h3>${esc(x.title)}</h3>
+              <h3>${strip ? `<span class="strip">${esc(x.title)}</span>` : esc(x.title)}</h3>
               ${x.dates ? `<p class="dates">${esc(x.dates)}</p>` : ''}
               ${x.org ? `<p class="org">${esc(x.org)}</p>` : ''}
               ${x.role ? `<p class="role">${esc(x.role)}</p>` : ''}
             </header>`;
-const itemBody = (x) => `
+const itemBody = (x, shown) => `
             <div class="item-body">
               ${x.result ? `<p class="result">${md(x.result)}</p>` : ''}
               ${bulletList(x.bullets)}
               ${x.spec ? `<p class="spec">${esc(x.spec)}</p>` : ''}
               ${evidence(x.evidence)}
-              ${techLink(x)}
+              ${writeups(x, shown)}
             </div>`;
 
 const featureProject = (p, photoKey) => `
         <article class="feature" id="${esc(p.id)}">
           ${print(photoKey, { cls: 'feature-photo', curl: 2, sizes: '(min-width: 1100px) 800px, 94vw' })}
-          <div class="feature-text">${itemHead(p)}${itemBody(p)}
+          <div class="feature-text">${itemHead(p, { strip: true })}
+            ${handwritten(p.result, 'feature-say')}${itemBody({ ...p, result: '' }, photoKey)}
           </div>
         </article>`;
-const noteItem = (x, opts) => `
-        ${stickyNote(`${itemHead(x)}${itemBody(x)}
-        `, { tag: 'article', attrs: `id="${esc(x.id)}"`, ...opts })}`;
+
+// Labelled lines of plain text: [label, text].
+const pointList = (points, after = '') => `
+          <div class="points calm">
+            <dl>${points
+              .map(([label, text]) => `
+              <div><dt>${esc(label)}</dt><dd>${md(text)}</dd></div>`)
+              .join('')}
+            </dl>${after}
+          </div>`;
+
+// BLADE: the result and the research question are written by hand; the detail is plain text beside a short note.
+const bladeEntry = (p) => {
+  const [device, checks, rebuild, research] = p.bullets;
+  const [, question, method] = research.match(/^\*\*Research question:\*\* (.+\?) (BLADE .+)$/);
+  return `
+        <article class="entry entry-blade" id="${esc(p.id)}">${itemHead(p)}
+          ${handwritten(p.result, 'entry-say')}
+          <div class="entry-ask">
+            <h4>Research question</h4>
+            ${handwritten(question[0].toUpperCase() + question.slice(1), 'hand-big')}
+          </div>${pointList([['The experiment', method], ['The device', device], ['The checks', checks], ['My rebuild', rebuild]], writeups(p))}
+          ${stickyNote(`<ul>${p.spec.split(' · ').map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`, { cls: 'note-hand entry-note', tilt: 2.2, tape: 44 })}
+        </article>`;
+};
+
+// Tech for Change: photo of the voting machine the club's text ends on, with the sign-up numbers on a note.
+const clubEntry = (p) => {
+  const [teaching, signups, projects] = p.bullets;
+  return `
+        <article class="entry entry-club" id="${esc(p.id)}">
+          <div class="entry-side">
+            ${print('voting-machine-panel', { curl: 3, sizes: '(min-width: 1100px) 480px, 92vw' })}
+            ${stickyNote(`<p>${esc(signups)}</p>`, { cls: 'note-hand entry-note', tilt: -1.8, tape: 58 })}
+          </div>
+          <div class="entry-main">${itemHead(p)}
+            ${handwritten(p.result, 'entry-say')}${pointList([['The club', teaching], ['The projects', projects]], writeups(p, 'voting-machine-panel'))}
+          </div>
+        </article>`;
+};
 const rowItem = (x) => `
           <article class="row" id="${esc(x.id)}">${itemHead(x)}${itemBody(x)}
           </article>`;
@@ -156,8 +179,32 @@ const section = (id, title, body, { collapsible = false } = {}) =>
     <div class="section-head"><h2>${esc(title)}</h2></div>${body}
   </section>`;
 
-// Wrap an approximate amount (~120, ~$600) so main.js can roll it up. Years are left alone.
+// Wrap the award's approximate number (~120) so main.js can roll it up. Years are left alone, and so are the notes:
+// digits spinning inside a note would make it stutter as it lands.
 const rolling = (key) => esc(key).replace(/(?<=~\$?)(\d+)$/, '<span class="roll" data-roll="$1">$1</span>');
+
+const byId = Object.fromEntries([...d.projects, ...d.leadership].map((x) => [x.id, x]));
+
+// Student Council: each event is a dimension line, as long as its crowd was large.
+const councilEntry = (x) => {
+  const most = Math.max(...x.events.map((e) => e.people));
+  return `
+        <article class="entry entry-council" id="${esc(x.id)}">${itemHead(x)}
+          <ul class="crowds">${x.events
+            .map((e, i) => `
+            <li>
+              <p class="crowd-what">${esc(e.what)}${e.note ? `<span>${esc(e.note)}</span>` : ''}</p>
+              <p class="crowd-line" style="--share:${e.people / most}" data-draw><span class="crowd-bar" style="--i:${i}"></span><span class="crowd-count"><b>${e.people}</b> ${esc(e.unit)}</span></p>
+            </li>`)
+            .join('')}
+          </ul>
+        </article>`;
+};
+const vitaEntry = (x) => `
+        <article class="entry entry-vita" id="${esc(x.id)}">${itemHead(x)}
+          ${handwritten(x.bullets[0], 'entry-say')}
+          <p class="entry-plain">${esc(x.bullets[1])}</p>
+        </article>`;
 
 const flagships = d.projects.filter((p) => p.flagship);
 const moreProjects = d.projects.filter((p) => !p.flagship);
@@ -166,6 +213,7 @@ const a = d.academics;
 const academicsBody = `
     <dl class="facts-list calm">
       <div><dt>School</dt><dd>${esc(a.school)}</dd></div>
+      <div><dt>SAT</dt><dd><span class="grade">${esc(a.sat.score)}</span> (${esc(a.sat.detail)})${a.sat.siteNote ? `<span class="aside">${esc(a.sat.siteNote)}</span>` : ''}</dd></div>
       <div><dt>Current courses (Grade 12)</dt><dd>${esc(a.current)}</dd></div>
       <div><dt>${esc(a.asLevel.label)}</dt><dd>${a.asLevel.results
         .map(([s, g]) => `${esc(s)} <span class="grade">${esc(g)}</span>`)
@@ -173,7 +221,6 @@ const academicsBody = `
       <div><dt>${esc(a.igcse.label)}</dt><dd>${a.igcse.groups
         .map(([g, s]) => `<span class="grade">${esc(g)}</span> ${esc(s)}`)
         .join('<br>')}<span class="aside">${esc(a.igcse.note)}</span></dd></div>
-      <div><dt>SAT</dt><dd><span class="grade">${esc(a.sat.score)}</span> (${esc(a.sat.detail)})${a.sat.siteNote ? `<span class="aside">${esc(a.sat.siteNote)}</span>` : ''}</dd></div>
       <div><dt>${esc(a.ap.label)}</dt><dd><span class="grade">${esc(a.ap.score)}</span><span class="aside">${esc(a.ap.note)}</span></dd></div>
     </dl>`;
 
@@ -188,9 +235,31 @@ const honorsBody = `
       .join('')}
     </ol>`;
 
+// Projects with nothing above them on the page but their own write-up.
+const paceRow = (() => {
+  const p = d.technicalProjects.find((t) => t.id === 'pace');
+  return `
+          <article class="row">
+            <header class="item-head">
+              <h3>${esc(p.name)}</h3>
+              ${p.years ? `<p class="dates">${esc(p.years)}</p>` : ''}
+              ${p.subtitle ? `<p class="org">${esc(p.subtitle)}</p>` : ''}
+              ${p.role ? `<p class="role">${esc(p.role)}</p>` : ''}
+            </header>
+            <div class="item-body">${writeup({ ...p, subtitle: '' })}</div>
+          </article>`;
+});
+const buildsRow = `
+          <article class="row" id="small-builds">
+            <header class="item-head"><h3>Smaller builds</h3></header>
+            <dl class="item-body small-builds">${d.smallBuilds.map((b) => `
+              <div><dt>${esc(b.name)}</dt><dd>${esc(b.text)}</dd></div>`).join('')}
+            </dl>
+          </article>`;
+
 const [firstName, lastName] = d.person.name.split(' ');
 
-const site = `${head(`${d.person.name} | Mechanical Engineering Portfolio`, d.person.identity)}${nav('home')}
+const site = () => `${head(`${d.person.name} | Mechanical Engineering Portfolio`, d.person.identity)}${nav()}
 <header class="hero" id="top">
   <div class="stage">
     <div class="stage-art">
@@ -224,7 +293,7 @@ const site = `${head(`${d.person.name} | Mechanical Engineering Portfolio`, d.pe
 <main id="main" class="wrap">
   <ul class="facts">${d.headlineFacts
     .map((f, i) => {
-      const body = `<span class="fact-key">${rolling(f.key)}</span> <span class="fact-text">${esc(f.text)}</span>`;
+      const body = `<span class="fact-key">${i === 0 ? rolling(f.key) : esc(f.key)}</span> <span class="fact-text">${esc(f.text)}</span>`;
       return i === 0
         ? `
     <li class="award">${body}</li>`
@@ -239,12 +308,10 @@ ${section(
   'Projects',
   `
       ${featureProject(flagships[0], 'orca-pool')}
-      <div class="note-pair">${noteItem(flagships[1], { cls: 'note-long', tilt: -0.8, tape: 24 })}${noteItem(flagships[2], { cls: 'note-long note-drop', tilt: 1.1, tape: 62 })}
-      </div>
+      ${bladeEntry(byId.blade)}${clubEntry(byId['tech-for-change'])}
       <h3 class="subhead">More engineering &amp; research</h3>
-      <div class="rows calm">${moreProjects.map(rowItem).join('')}
-      </div>
-      <p class="more"><a class="btn btn-secondary" href="/portfolio/">See the portfolio ${icons.next}</a></p>`,
+      <div class="rows calm">${moreProjects.map(rowItem).join('')}${paceRow()}${buildsRow}
+      </div>`,
   { collapsible: true }
 )}
 ${downArrow('to-section')}
@@ -252,65 +319,22 @@ ${section(
   'leadership',
   'Leadership & Service',
   `
-      <div class="note-trio">${d.leadership.map((x, i) => noteItem(x, { cls: 'note-long', tilt: [0.9, -1.2, 1.6][i], tape: [56, 30, 48][i] })).join('')}
-      </div>`,
+      ${councilEntry(byId['student-council'])}
+      ${vitaEntry(byId['project-vita'])}
+      ${stickyNote(`${itemHead(byId.changemaker)}<p>${esc(byId.changemaker.bullets[0])}</p>`, { tag: 'article', cls: 'note-hand entry-changemaker', tilt: 1.6, tape: 48, attrs: 'id="changemaker"' })}`,
   { collapsible: true }
 )}
 ${section(
   'activities',
-  'Other Activities',
+  'Other Extracurriculars',
   `
       <div class="rows calm">${d.activities.map(rowItem).join('')}
-      <p class="interests"><strong>Interests:</strong> ${esc(d.interests)}</p>
-      </div>`,
+      </div>
+      <div class="interests"><h3>Interests</h3>${handwritten(d.interests)}</div>`,
   { collapsible: true }
 )}
 ${section('academics', 'Academics', academicsBody)}
 ${section('honors', 'Honors & Awards', honorsBody)}
-</main>
-${footer}`;
-
-// ---------- Portfolio wall and project pages ----------
-
-const projectHref = (p) => (projectPagesLive ? `/portfolio/${p.slug}/` : `/technical/#${p.technicalId}`);
-
-const wallTile = (p, i) => {
-  const text = `<span class="tile-line">${esc(p.line)}</span>`;
-  const visual = p.photo
-    ? print(p.photo, { link: true, curl: (i % 3) + 1, sizes: '(min-width: 1100px) 760px, 94vw' })
-    : stickyNote(text, { tag: 'span', cls: 'note-hand tile-note', tilt: i ? 2 : -2, tape: i ? 60 : 38 });
-  return `
-    <li class="tile tile-${esc(p.slug)}"><a href="${esc(projectHref(p))}">
-      ${visual}
-      <div class="tile-text"><h2>${esc(p.name)}</h2><span class="tile-meta">${esc(p.years)}, ${esc(p.role)}</span>${p.photo ? text : ''}</div>
-    </a></li>`;
-};
-
-const portfolioWall = `${head(`Portfolio | ${d.person.name}`, 'Six robotics and engineering projects by Daksh Singh.')}${nav('portfolio')}
-<main id="main" class="wrap wall-page">
-  <h1 class="page-title">Portfolio</h1>
-  <div class="wall-wrap">
-    ${penLine('0 0 100 100', ['M31 13C32 11 33 10.500 35 10', 'M62 33.500C60 38 55 38 48 41', 'M48 49H52', 'M62 67.500C58 73 50 71 40 75.500', 'M40 80C44 82.500 48 82 52 80'], 'wall-lines', { stretch: true })}
-    <ol class="wall">${d.portfolio.map(wallTile).join('')}
-    </ol>
-  </div>
-</main>
-${footer}`;
-
-const projectPlaceholder = (p, i) => `${head(`${p.name} | ${d.person.name}`, p.line)}${nav('project')}
-<main id="main" class="wrap project">
-  <p class="back"><a href="/portfolio/">All projects</a></p>
-  <h1 class="page-title">${esc(p.name)}</h1>
-  <div class="project-body">
-    ${p.photo
-      ? print(p.photo, { cls: 'project-photo', curl: (i % 3) + 1, eager: true, sizes: '(min-width: 1100px) 760px, 94vw' })
-      : stickyNote(`<p>${esc(p.line)}</p>`, { cls: 'note-hand project-note', tilt: -1.8, tape: 40 })}
-    <div class="project-side">
-      <dl class="project-facts calm"><div><dt>Year</dt><dd>${esc(p.years)}</dd></div><div><dt>Role</dt><dd>${esc(p.role)}</dd></div></dl>
-      ${p.photo ? `<p class="project-line calm">${esc(p.line)}</p>` : ''}
-      ${stickyNote(`<p>Full page in progress</p><p><a href="/technical/#${esc(p.technicalId)}">See the details on Technical Projects ${icons.next}</a></p>`, { cls: 'note-hand progress', tilt: 1.6, tape: 58 })}
-    </div>
-  </div>
 </main>
 ${footer}`;
 
@@ -431,14 +455,16 @@ function diagram(dg, key) {
         </figure>`;
 }
 
-// ---------- Technical Projects page ----------
+// ---------- Write-ups: fold open under their project ----------
 
-const tpSection = (p) => {
+// blade's write-up shares its name with the project above it, so its id gets a suffix.
+const writeup = (p, shown) => {
+  const id = byId[p.id] ? `${p.id}-details` : p.id;
   const meta = [p.years, p.team].filter(Boolean).join(' · ');
   const specs = p.specs && p.specs.length
     ? `
         <div class="tp-block">
-          <h3>At a glance</h3>
+          <h4>At a glance</h4>
           <table class="spec-table"><tbody>${p.specs
             .map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`)
             .join('')}</tbody></table>
@@ -448,7 +474,7 @@ const tpSection = (p) => {
   const task = p.task
     ? `
         <div class="tp-task">
-          <h3>The task</h3>${p.task.map((t) => `<p>${md(t)}</p>`).join('')}
+          <h4>The task</h4>${p.task.map((t) => `<p>${md(t)}</p>`).join('')}
           ${p.taskSource ? `<p class="tp-source">Source: <a href="${esc(p.taskSource.href)}" target="_blank" rel="noopener">${esc(p.taskSource.label)}${icons.external}</a></p>` : ''}
         </div>`
     : '';
@@ -456,9 +482,9 @@ const tpSection = (p) => {
   const subs = p.subsystems && p.subsystems.length
     ? `
         <div class="tp-block">
-          <h3>How it works</h3>${p.subsystems
+          <h4>How it works</h4>${p.subsystems
             .map(([h, t]) => {
-              const text = `<h4>${esc(h)}</h4><p>${md(t)}</p>`;
+              const text = `<h5>${esc(h)}</h5><p>${md(t)}</p>`;
               return photos[h] ? `<div class="with-photo"><div>${text}</div>${print(photos[h], { curl: 3, sizes: '(min-width: 700px) 300px, 86vw' })}</div>` : text;
             })
             .join('')}
@@ -467,7 +493,7 @@ const tpSection = (p) => {
   const decisions = p.decisions && p.decisions.length
     ? `
         <div class="tp-block">
-          <h3>Design decisions</h3>
+          <h4>Design decisions</h4>
           <ol class="decisions">${p.decisions
             .map(
               (x) => `<li><p class="decision">${esc(x.decision)}</p>${
@@ -483,59 +509,28 @@ const tpSection = (p) => {
     items && items.length
       ? `
         <div class="tp-block">
-          <h3>${title}</h3>
+          <h4>${title}</h4>
           <ul class="bullets">${items.map((t) => `<li>${md(t)}</li>`).join('')}</ul>
         </div>`
       : '';
   return `
-      <section class="tp" id="${esc(p.id)}" aria-labelledby="${esc(p.id)}-h">
+            <details class="writeup" id="${esc(id)}">
+              <summary><span><b>${esc(p.name)}</b> full technical write-up</span>${icons.chevron}</summary>
+              <div class="tp">
         <header class="tp-head">
-          <h2 id="${esc(p.id)}-h">${esc(p.name)}${p.subtitle ? `<span class="tp-subtitle">${esc(p.subtitle)}</span>` : ''}</h2>
+          ${p.subtitle ? `<p class="tp-subtitle">${esc(p.subtitle)}</p>` : ''}
           ${p.label ? `<p class="tp-label">${esc(p.label)}</p>` : ''}
           ${meta ? `<p class="tp-meta">${esc(meta)}</p>` : ''}
           ${p.role ? `<p class="role">${esc(p.role)}</p>` : ''}
           ${p.summary ? `<p class="tp-summary">${md(p.summary)}</p>` : ''}
-        </header>${photos.header ? print(photos.header, { cls: 'tp-photo', curl: 1, sizes: '(min-width: 1100px) 860px, 94vw' }) : ''}
-        <div class="calm">${task}${specs}${diagrams}${subs}${decisions}${list('What broke and what we changed', p.changes)}${list('My role', p.myRole)}
+        </header>${photos.header && photos.header !== shown ? print(photos.header, { cls: 'tp-photo', curl: 1, sizes: '(min-width: 1100px) 860px, 94vw' }) : ''}
+        <div class="tp-body">${task}${specs}${diagrams}${subs}${decisions}${list('What broke and what we changed', p.changes)}${list('My role', p.myRole)}
         ${p.result ? `<p class="tp-result"><strong>Result:</strong> ${md(p.result)}</p>` : ''}
         ${evidence(p.evidence)}
         </div>
-      </section>`;
+              </div>
+            </details>`;
 };
-
-const tocItems = [...d.technicalProjects.map((p) => [p.id, p.toc]), ['small-builds', 'Smaller builds']];
-const tocList = (cls) => `<ol class="${cls}">${tocItems.map(([id, label]) => `<li><a href="#${id}">${esc(label)}</a></li>`).join('')}</ol>`;
-
-const technical = `${head(`Technical Projects | ${d.person.name}`, 'Engineering case studies: how each system works, the design decisions, what broke and what changed.')}${nav('technical')}
-<main id="main" class="wrap tp-page">
-  <header class="tp-intro">
-    <h1 class="page-title">Technical Projects</h1>
-    <p>${esc(d.technicalIntro)}</p>
-  </header>
-
-  <details class="toc-mobile">
-    <summary>Jump to a project</summary>
-    ${tocList('toc-list')}
-  </details>
-
-  <div class="tp-layout">
-    <aside class="toc" aria-label="Projects on this page">
-      <p class="toc-title">On this page</p>
-      ${tocList('toc-list')}
-    </aside>
-    <div class="tp-content">${d.technicalProjects.map(tpSection).join('')}
-      <section class="tp" id="small-builds" aria-labelledby="small-builds-h">
-        <header class="tp-head"><h2 id="small-builds-h">Smaller builds</h2></header>
-        <div class="small-builds calm">${d.smallBuilds
-          .map((b) => `
-          <div class="small-build"><h3>${esc(b.name)}</h3><p>${esc(b.text)}</p></div>`)
-          .join('')}
-        </div>
-      </section>
-    </div>
-  </div>
-</main>
-${footer}`;
 
 // ---------- Resume (print / PDF) ----------
 
@@ -636,12 +631,6 @@ const write = (dir, html) => {
   mkdirSync(join(root, 'public', dir), { recursive: true });
   writeFileSync(join(root, 'public', dir, 'index.html'), html.replace(/[ \t]+$/gm, '').replace(/\n{3,}/g, '\n\n'));
 };
-write('.', site);
-write('technical', technical);
-write('portfolio', portfolioWall);
-d.portfolio.forEach((p, i) => {
-  if (projectPagesLive) write(join('portfolio', p.slug), projectPlaceholder(p, i));
-  else rmSync(join(root, 'public', 'portfolio', p.slug), { recursive: true, force: true });
-});
+write('.', site());
 write('resume', resume);
-console.log(`built home, portfolio${projectPagesLive ? ` + ${d.portfolio.length} project pages` : ''}, technical and resume pages`);
+console.log('built home and resume pages');

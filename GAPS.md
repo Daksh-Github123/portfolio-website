@@ -13,8 +13,7 @@
 - Facts updated: SAT 1580 superscore, Sports Day in the past tense, Leviathan Mark 1 lead-screw clamp and
   Mark 2 servo-driven claw, "Last updated" date.
 - Links added: public code for The Orca, Huayra and Zephyrus. No link to The Orcas website, per Daksh.
-- The Portfolio page links straight to Technical Projects, per Daksh. The six short "in progress" project pages
-  are switched off (`projectPagesLive` in `scripts/build.mjs`) until full ones are written.
+- The Portfolio and Technical Projects pages were merged into the home page's Projects section, per Daksh.
 - No underwater clip: none of the available clips was clean enough, so the page uses photos only.
 
 ## Review round 4: done (promoted)
@@ -53,4 +52,3 @@ These stay out; the site ships without them.
 Before each update: regenerate the PDF (`npm run resume:pdf`) and confirm it is still one page.
 - AS Maths retake result (Jan 2027): replace the B and remove the retake note.
 - Roboprenr ROS 2 course: left off the site and PDF, per Daksh. Add it only if Daksh asks.
-- Write the six full project pages, then set `projectPagesLive` to `true`.

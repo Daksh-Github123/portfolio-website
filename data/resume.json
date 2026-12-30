@@ -71,7 +71,7 @@
           "Led arm design: designed and built The Orca's single-motor gripper; Software Lead on the 2025 ROVs."
         ]
       },
-      "technical": "the-orca"
+      "technical": ["the-orca", "leviathans"]
     },
     {
       "id": "blade",
@@ -98,7 +98,7 @@
           "Designed a controlled experiment that photographs the same leaves while changing one condition at a time, to test why lab-trained models fail in real fields. Paper under review."
         ]
       },
-      "technical": "blade"
+      "technical": ["blade"]
     },
     {
       "id": "tech-for-change",
@@ -115,7 +115,7 @@
       ],
       "evidence": [],
       "pdf": null,
-      "technical": "voting-machine"
+      "technical": ["voting-machine"]
     },
     {
       "id": "wro",
@@ -143,7 +143,7 @@
           "Placed 19th of 40+ at the 2025 national championship. Built self-driving cars with Raspberry Pi, OpenCV and Ackermann steering, including a custom differential from a disassembled RC truck."
         ]
       },
-      "technical": "wro-car"
+      "technical": ["wro-car"]
     },
     {
       "id": "nrl",
@@ -171,7 +171,7 @@
           "Designed the autonomous mode (ESP32, PID). 20th of 50 (2025); ranked 8th, quarterfinalist (2026)."
         ]
       },
-      "technical": "nrl-robot"
+      "technical": ["nrl-robot"]
     },
     {
       "id": "house-plants",
@@ -262,6 +262,12 @@
       "bullets": [
         "Co-ran the swim meet (200 athletes; our house won 1st), the parent-teacher day (350 attendees) and the Tournament of Minds (500 attendees).",
         "Organized Sports Day (800 attendees, November 2026)."
+      ],
+      "events": [
+        { "what": "Co-ran the swim meet", "people": 200, "unit": "athletes", "note": "Our house won 1st" },
+        { "what": "Co-ran the parent-teacher day", "people": 350, "unit": "attendees" },
+        { "what": "Co-ran the Tournament of Minds", "people": 500, "unit": "attendees" },
+        { "what": "Organized Sports Day", "people": 800, "unit": "attendees", "note": "November 2026" }
       ],
       "pdf": {
         "role": "House Sports Captain & Beyond Academics Captain, Adventurers House",
@@ -412,12 +418,12 @@
       "year": "2025"
     },
     {
-      "text": "AP Computer Science A: 5",
+      "text": "Cambridge ICE Distinction",
       "year": "2025",
       "pdf": false
     },
     {
-      "text": "Cambridge ICE Distinction; IGCSE Extended Mathematics class topper",
+      "text": "IGCSE Extended Mathematics class topper",
       "year": "2025",
       "pdf": false
     },
@@ -427,7 +433,6 @@
       "cert": "/assets/certificates/2025-icode-hackathon-nationals.webp"
     }
   ],
-  "technicalIntro": "How each system works, the design decisions behind it, what broke and what we changed, and exactly what I did.",
   "technicalProjects": [
     {
       "id": "the-orca",
@@ -1060,60 +1065,6 @@
     {
       "name": "Early electronics builds",
       "text": "Two line-follower robots, a remote-control car with no microcontroller, a stopwatch, a thermometer and a light-up spin toy."
-    }
-  ],
-  "portfolio": [
-    {
-      "slug": "blade",
-      "name": "B.L.A.D.E.",
-      "years": "2026",
-      "role": "Lead Engineer & Co-researcher",
-      "line": "A handheld, fully offline crop-disease scanner that classifies a leaf photo, or answers \"uncertain\" instead of guessing.",
-      "technicalId": "blade"
-    },
-    {
-      "slug": "the-orca",
-      "name": "The Orca ROV",
-      "years": "2026",
-      "role": "CTO & Arm Design Lead",
-      "line": "Our 2026 underwater ROV, built in about two months for ~$600, against rival budgets of $15,000–20,000.",
-      "technicalId": "the-orca",
-      "photo": "orca-bench"
-    },
-    {
-      "slug": "huayra",
-      "name": "Huayra",
-      "years": "2025",
-      "role": "Team Lead",
-      "line": "Our 2025 self-driving car for WRO Future Engineers, with a custom differential built from a disassembled RC truck.",
-      "technicalId": "wro-car",
-      "photo": "huayra-top"
-    },
-    {
-      "slug": "leviathan",
-      "name": "Leviathan Mark I & II",
-      "years": "2025",
-      "role": "Software Lead",
-      "line": "Our first two ROVs. Mark 1 competed at India nationals and Mark 2 at the World Championship in Alpena, Michigan.",
-      "technicalId": "leviathans",
-      "photo": "leviathan-mark-2-underwater"
-    },
-    {
-      "slug": "zephyrus",
-      "name": "Zephyrus",
-      "years": "2024",
-      "role": "Team Member",
-      "line": "Our 2024 self-driving car for WRO Future Engineers, with Ackermann steering and a Lego differential.",
-      "technicalId": "wro-car"
-    },
-    {
-      "slug": "voting-machine",
-      "name": "Voting Machine",
-      "years": "2025–26",
-      "role": "Builder",
-      "line": "An RFID-based voting machine built on a dual-microcontroller setup. It will run the 2027 student council elections; it hasn't been used in an election yet.",
-      "technicalId": "voting-machine",
-      "photo": "voting-machine-panel"
     }
   ],
   "photos": {

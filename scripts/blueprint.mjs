@@ -1,4 +1,4 @@
-// Building blocks for the blueprint look: tinted photo prints, taped notes, pen lines, icons and
+// Building blocks for the blueprint look: photo prints, taped notes, handwriting, pen lines, icons and
 // the home page's cut-out of The Orca. Pure functions that return HTML strings.
 
 export const esc = (s = '') =>
@@ -21,14 +21,10 @@ export const svgDefs = `
 const img = (key, p, { sizes, eager }) =>
   `<img src="/assets/photos/${key}.webp" srcset="/assets/photos/${key}-s.webp ${p.sw}w, /assets/photos/${key}.webp ${p.w}w" sizes="${sizes}" width="${p.w}" height="${p.h}" alt="${esc(p.alt)}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">`;
 
-// link: true when the photo sits inside a link. Then hover and focus show the real colours and a tap
-// follows the link. Otherwise the photo is a button, so a tap or the keyboard can show them.
+// main.js draws a pen line round the photo when it is pointed at (or, on touch screens, when it is mid-screen).
+// link: true when the photo sits inside a link; the line then also answers to the link's keyboard focus.
 export function photoPrint(key, p, { curl = 1, cls = '', sizes = '(min-width: 1100px) 600px, 92vw', eager = false, link = false, caption = true } = {}) {
-  const inner = `${img(key, p, { sizes, eager })}<svg class="print-edge" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><path d="${CURLS[curl - 1]}"/></svg>`;
-  const style = `style="--clip:url(#curl-${curl});--ar:${p.w}/${p.h}"`;
-  const box = link
-    ? `<span class="print-photo" ${style}>${inner}</span>`
-    : `<button class="print-photo" type="button" aria-pressed="false" ${style}>${inner}<span class="visually-hidden">Show in full colour</span></button>`;
+  const box = `<span class="print-photo" data-circle style="--ar:${p.w}/${p.h}"><span class="print-paper" style="clip-path:url(#curl-${curl})">${img(key, p, { sizes, eager })}</span></span>`;
   const cap = caption ? `<figcaption>${esc(p.label)}<span>${esc(p.date)}</span></figcaption>` : '';
   const tag = link ? 'span' : 'figure';
   return `<${tag} class="print ${cls}">${box}${cap}</${tag}>`;
@@ -36,8 +32,16 @@ export function photoPrint(key, p, { curl = 1, cls = '', sizes = '(min-width: 11
 
 // ---------- Taped notes ----------
 
-export const stickyNote = (body, { tag = 'div', cls = '', tilt = -1, tape = 50, attrs = '' } = {}) =>
-  `<${tag} class="note ${cls}" style="--tilt:${tilt}deg;--tape-x:${tape}%"${attrs ? ` ${attrs}` : ''}>${body}</${tag}>`;
+// Three layers, so the paper can come down first, its shadow can close up under it, and the tape can follow.
+export const stickyNote = (body, { tag = 'div', cls = '', tilt = -1, tape = 50, attrs = '' } = {}) => {
+  const inner = tag === 'span' ? 'span' : 'div';
+  return `<${tag} class="note ${cls}" style="--tilt:${tilt}deg;--tape-x:${tape}%"${attrs ? ` ${attrs}` : ''}><span class="note-shadow"></span><${inner} class="note-paper">${body}</${inner}><span class="note-tape"></span></${tag}>`;
+};
+
+// ---------- Handwriting ----------
+
+// Plain text in the handwriting font. main.js writes it stroke by stroke as the reader scrolls.
+export const handwritten = (text, cls = '') => `<p class="hand ${cls}" data-write>${esc(text.replace(/(\w)-(?=\w)/g, '$1-\u2060'))}</p>`; // word joiner: no line break at a hyphen
 
 // ---------- Pen lines ----------
 
@@ -59,9 +63,7 @@ export const icons = {
   chevron: icon('M3 6l5 5l5-5'),
 };
 
-// ---------- The Orca, cut out of its photo and fading into its own tracing ----------
-
-const STEP = 20; // size of one pixel block, in cut-out pixels
+// ---------- The Orca, cut out of its photo ----------
 
 const inPoly = (pts, x, y) => {
   let inside = false;
@@ -80,59 +82,41 @@ const nearLine = (pts, w, x, y) =>
     return Math.hypot(x - ax - t * (bx - ax), y - ay - t * (by - ay)) <= w / 2;
   });
 const covers = (s, x, y) => {
-  if (s.poly) return inPoly(s.poly, x, y) && !(s.holes || []).some((h) => inPoly(h, x, y));
+  if (s.poly) return inPoly(s.poly, x, y);
   if (s.line) return nearLine(s.line, s.w, x, y);
   const [cx, cy, a, b] = s.ellipse;
   return ((x - cx) / a) ** 2 + ((y - cy) / b) ** 2 <= 1;
 };
 
+// A loose line round the robot: from its centre, look outwards in every direction for its furthest part,
+// then ease those distances into one smooth loop. Points are fractions of the cut-out's size.
+function outlineLoop(trace, w, h) {
+  const [x0, y0] = trace.crop;
+  const TURNS = 120;
+  const reach = Array.from({ length: TURNS }, (_, i) => {
+    const t = (i / TURNS) * 2 * Math.PI;
+    for (let r = 660; r > 0; r -= 3) {
+      const x = w / 2 + r * Math.cos(t);
+      const y = h / 2 + r * Math.sin(t);
+      if (trace.shapes.some((s) => covers(s, x + x0, y + y0))) return r;
+    }
+    return 0;
+  });
+  const around = (list, i, k) => Array.from({ length: 2 * k + 1 }, (_, j) => list[(i + j - k + TURNS) % TURNS]);
+  const wide = reach.map((_, i) => Math.max(...around(reach, i, 4)));
+  const soft = wide.map((_, i) => around(wide, i, 4).reduce((a, b) => a + b, 0) / 9 + 14);
+  return soft
+    .map((r, i) => [r, (i / TURNS) * 2 * Math.PI])
+    .filter((_, i) => i % 3 === 0)
+    .map(([r, t]) => `${(0.5 + (r * Math.cos(t)) / w).toFixed(3)},${(0.5 + (r * Math.sin(t)) / h).toFixed(3)}`)
+    .join(' ');
+}
+
 export function orcaCutout(trace, p) {
   const [x0, y0, x1, y1] = trace.crop;
-  const w = x1 - x0;
-  const h = y1 - y0;
-  const rows = Math.ceil(h / STEP);
-  // The photo ends in steps running down and to the left; right of them only the tracing is left.
-  const edge = Array.from({ length: rows }, (_, r) => 900 - Math.floor((r + 1) / 2) * STEP);
-
-  const clip = ['0% 0%'];
-  edge.forEach((x, r) => {
-    const px = ((x / w) * 100).toFixed(2);
-    clip.push(`${px}% ${(((r * STEP) / h) * 100).toFixed(2)}%`, `${px}% ${Math.min(100, (((r + 1) * STEP) / h) * 100).toFixed(2)}%`);
-  });
-  clip.push('0% 100%');
-
-  const onRobot = (x, y) => trace.shapes.some((s) => covers(s, x + x0, y + y0));
-  const blocks = edge
-    .flatMap((x, r) =>
-      [[-1, 0.95], [0, 0.55], [-2, 0.4], [1, 0.22]].map(([dx, o], i) => {
-        const bx = x + dx * STEP;
-        const by = r * STEP;
-        const hit = [0.2, 0.5, 0.8].some((f) => [0.2, 0.5, 0.8].some((g) => onRobot(x - STEP * (f + 0.2), by + STEP * g)));
-        return hit && (i < 2 || (r + i) % 2) ? `<rect x="${bx}" y="${by}" width="${STEP}" height="${STEP}" opacity="${o}"/>` : '';
-      })
-    )
-    .join('');
-
-  const pt = ([x, y]) => `${x - x0} ${y - y0}`;
-  const closed = (pts) => `M${pts.map(pt).join('L')}Z`;
-  const outline = (s) => {
-    if (s.poly) return [s.poly, ...(s.holes || [])].map(closed).join('');
-    if (s.line) return `M${s.line.map(pt).join('L')}`;
-    const [cx, cy, a, b] = s.ellipse;
-    return `M${cx - a - x0} ${cy - y0}a${a} ${b} 0 1 0 ${2 * a} 0a${a} ${b} 0 1 0 ${-2 * a} 0`;
-  };
-  const rest = `M${edge.map((x, r) => `${x} ${r * STEP}V${Math.min(h, (r + 1) * STEP)}`).join('H').replace(/H(\d+) \d+V/g, 'H$1V')}H${w}V0Z`;
-  const plate = trace.shapes.find((s) => s.id === 'plateL');
-
   return `
       <figure class="cut">
-        <button class="cut-photo" type="button" aria-pressed="false" style="clip-path:polygon(${clip.join(',')})">${img('orca-cutout', p, { sizes: '(min-width: 1100px) 720px, 94vw', eager: true })}<span class="visually-hidden">Show in full colour</span></button>
-        <svg class="cut-lines" viewBox="0 0 ${w} ${h}" aria-hidden="true" focusable="false">
-          <clipPath id="cut-rest"><path d="${rest}"/></clipPath>
-          <path class="cut-red" d="${closed(plate.poly)}" transform="translate(-7 5)"/>
-          <g class="cut-trace" clip-path="url(#cut-rest)">${trace.shapes.map((s) => `<path d="${outline(s)}"/>`).join('')}</g>
-          <g class="cut-blocks">${blocks}</g>
-        </svg>
+        <span class="cut-photo" data-circle="${outlineLoop(trace, x1 - x0, y1 - y0)}">${img('orca-cutout', p, { sizes: '(min-width: 1100px) 720px, 94vw', eager: true })}</span>
         <figcaption>${esc(p.label)}<span>${esc(p.date)}</span></figcaption>
       </figure>`;
 }

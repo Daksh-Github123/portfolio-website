@@ -1,8 +1,7 @@
 """Export the site's photos: crop, auto-rotate, strip metadata, save full-colour WebP at two sizes.
 
-The blue tint is added in CSS, so one full-colour file serves both states.
 Also cuts The Orca out of its photo for the home page, using the hand-traced shapes in
-data/orca-trace.json (the same shapes the site draws as white construction lines).
+data/orca-trace.json (the same shapes give the pen line round it).
 
 Originals are never committed. Put them in a folder outside the repo, named by letter (B.jpg, ...).
 Usage: python -I scripts/photos.py <originals_dir>
